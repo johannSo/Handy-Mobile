@@ -41,45 +41,6 @@
     "pairAgain": "Ghép nối lại",
     "yourComputer": "máy tính của bạn"
   },
-  "record": {
-    "tapToStart": "Nhấn để đọc chính tả",
-    "starting": "Đang bắt đầu…",
-    "listening": "Đang nghe… nhấn để kết thúc",
-    "finishing": "Đang kết thúc…",
-    "transcribing": "Đang phiên âm…",
-    "start": "Bắt đầu đọc chính tả",
-    "stop": "Kết thúc đọc chính tả",
-    "cancel": "Hủy"
-  },
-  "output": {
-    "label": "Gửi văn bản tới",
-    "desktop": "Máy tính",
-    "phone": "Chỉ điện thoại",
-    "desktopHint": "Được nhập tại vị trí con trỏ trên {{name}}.",
-    "phoneHint": "Hiển thị tại đây và được sao chép vào bộ nhớ tạm.",
-    "notAllowedHint": "{{name}} không cho phép điện thoại này nhập trên máy đó. Để thay đổi, hãy bật Có thể nhập tại đây cho điện thoại này trong mục Handy Remote trên máy tính."
-  },
-  "transcripts": {
-    "empty": "Nội dung bạn đọc chính tả sẽ hiện ở đây.",
-    "copy": "Sao chép",
-    "copied": "Đã sao chép",
-    "share": "Chia sẻ",
-    "pasted": "Đã nhập trên máy tính",
-    "notPasted": "Không nhập trên máy tính",
-    "clear": "Xóa"
-  },
-  "notices": {
-    "noSpeech": "Không nghe thấy gì.",
-    "micDenied": "Handy cần micrô. Hãy cho phép trong cài đặt điện thoại.",
-    "micUnavailable": "Không thể khởi động micrô.",
-    "connectionLost": "Kết nối bị ngắt nên bản ghi đó không được phiên âm.",
-    "busy": "Máy tính của bạn đang bận với một lần đọc chính tả khác.",
-    "no_model": "Handy trên máy tính chưa chọn mô hình nào.",
-    "transcription_failed": "Máy tính của bạn không thể phiên âm nội dung đó.",
-    "paste_failed": "Máy tính của bạn không thể nhập văn bản, nên văn bản chỉ có ở đây.",
-    "too_long": "Đã đạt giới hạn độ dài nên phần đọc chính tả được tự động kết thúc.",
-    "generic": "Đã xảy ra lỗi trên máy tính của bạn."
-  },
   "settings": {
     "title": "Cài đặt",
     "computer": "Máy tính đã ghép nối",
@@ -88,8 +49,7 @@
     "unpairConfirm": "Hủy ghép nối với {{name}}? Bạn sẽ cần quét mã mới để đọc chính tả lại.",
     "unpairNote": "Nếu kết nối được ngay lúc này, {{name}} sẽ xóa điện thoại này khỏi danh sách của nó. Nếu không, hãy hủy ghép nối điện thoại trên máy đó, trong mục Handy Remote.",
     "confirm": "Hủy ghép nối",
-    "cancel": "Hủy",
-    "close": "Đóng"
+    "cancel": "Hủy"
   },
   "keyboard": {
     "title": "Đọc chính tả trong mọi ứng dụng",

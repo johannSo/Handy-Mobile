@@ -41,45 +41,6 @@
     "pairAgain": "重新配对",
     "yourComputer": "您的电脑"
   },
-  "record": {
-    "tapToStart": "轻触开始听写",
-    "starting": "正在启动…",
-    "listening": "正在聆听… 轻触结束",
-    "finishing": "正在结束…",
-    "transcribing": "正在转录…",
-    "start": "开始听写",
-    "stop": "结束听写",
-    "cancel": "取消"
-  },
-  "output": {
-    "label": "文本发送到",
-    "desktop": "电脑",
-    "phone": "仅手机",
-    "desktopHint": "输入到 {{name}} 上光标所在的位置。",
-    "phoneHint": "显示在这里，并复制到剪贴板。",
-    "notAllowedHint": "{{name}} 不允许这部手机在它上面输入。要更改此设置，请在电脑的 Handy Remote 中为这部手机开启“可在此输入”。"
-  },
-  "transcripts": {
-    "empty": "您听写的内容会显示在这里。",
-    "copy": "复制",
-    "copied": "已复制",
-    "share": "分享",
-    "pasted": "已输入到电脑",
-    "notPasted": "未输入到电脑",
-    "clear": "清除"
-  },
-  "notices": {
-    "noSpeech": "没有听到任何内容。",
-    "micDenied": "Handy 需要使用麦克风。请在手机设置中允许。",
-    "micUnavailable": "无法启动麦克风。",
-    "connectionLost": "连接已断开，因此该录音未被转录。",
-    "busy": "您的电脑正忙于另一次听写。",
-    "no_model": "电脑上的 Handy 尚未选择模型。",
-    "transcription_failed": "您的电脑无法转录这段内容。",
-    "paste_failed": "您的电脑无法输入这段文本，因此它只保留在这里。",
-    "too_long": "已达到长度上限，因此已自动结束。",
-    "generic": "您的电脑出了点问题。"
-  },
   "settings": {
     "title": "设置",
     "computer": "已配对的电脑",
@@ -88,8 +49,7 @@
     "unpairConfirm": "取消与 {{name}} 的配对？之后需要扫描新的配对码才能再次听写。",
     "unpairNote": "如果现在能连接到 {{name}}，它会把这部手机从自己的列表中移除。否则请在那台电脑的 Handy Remote 中取消配对。",
     "confirm": "取消配对",
-    "cancel": "取消",
-    "close": "关闭"
+    "cancel": "取消"
   },
   "keyboard": {
     "title": "在任何应用中听写",

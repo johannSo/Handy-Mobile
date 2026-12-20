@@ -41,45 +41,6 @@
     "pairAgain": "Erneut koppeln",
     "yourComputer": "deinem Computer"
   },
-  "record": {
-    "tapToStart": "Zum Diktieren tippen",
-    "starting": "Wird gestartet…",
-    "listening": "Hört zu… zum Beenden tippen",
-    "finishing": "Wird beendet…",
-    "transcribing": "Transkribiert…",
-    "start": "Diktat starten",
-    "stop": "Diktat beenden",
-    "cancel": "Abbrechen"
-  },
-  "output": {
-    "label": "Text senden an",
-    "desktop": "Computer",
-    "phone": "Nur Smartphone",
-    "desktopHint": "Wird auf {{name}} an der Cursorposition getippt.",
-    "phoneHint": "Wird hier angezeigt und in die Zwischenablage kopiert.",
-    "notAllowedHint": "Auf {{name}} darf dieses Smartphone nicht tippen. Um das zu ändern, aktiviere am Computer unter Handy Remote Darf hier tippen für dieses Smartphone."
-  },
-  "transcripts": {
-    "empty": "Was du diktierst, erscheint hier.",
-    "copy": "Kopieren",
-    "copied": "Kopiert",
-    "share": "Teilen",
-    "pasted": "Auf deinem Computer getippt",
-    "notPasted": "Nicht auf deinem Computer getippt",
-    "clear": "Leeren"
-  },
-  "notices": {
-    "noSpeech": "Es wurde nichts gehört.",
-    "micDenied": "Handy braucht das Mikrofon. Erlaube es in den Einstellungen deines Smartphones.",
-    "micUnavailable": "Das Mikrofon konnte nicht gestartet werden.",
-    "connectionLost": "Die Verbindung ist abgebrochen, daher wurde diese Aufnahme nicht transkribiert.",
-    "busy": "Dein Computer ist mit einem anderen Diktat beschäftigt.",
-    "no_model": "In Handy auf deinem Computer ist kein Modell ausgewählt.",
-    "transcription_failed": "Dein Computer konnte das nicht transkribieren.",
-    "paste_failed": "Dein Computer konnte den Text nicht tippen, daher steht er nur hier.",
-    "too_long": "Die maximale Länge wurde erreicht, daher wurde das Diktat für dich beendet.",
-    "generic": "Auf deinem Computer ist etwas schiefgegangen."
-  },
   "settings": {
     "title": "Einstellungen",
     "computer": "Gekoppelter Computer",
@@ -88,8 +49,7 @@
     "unpairConfirm": "Von {{name}} entkoppeln? Du musst einen neuen Code scannen, um wieder zu diktieren.",
     "unpairNote": "Auf {{name}} wird dieses Smartphone von der Liste entfernt, wenn der Computer gerade erreichbar ist. Sonst entkopple es dort unter Handy Remote.",
     "confirm": "Entkoppeln",
-    "cancel": "Abbrechen",
-    "close": "Schließen"
+    "cancel": "Abbrechen"
   },
   "keyboard": {
     "title": "In jeder App diktieren",

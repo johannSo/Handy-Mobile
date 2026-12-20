@@ -41,45 +41,6 @@
     "pairAgain": "Parear de Novo",
     "yourComputer": "seu computador"
   },
-  "record": {
-    "tapToStart": "Toque para ditar",
-    "starting": "Iniciando…",
-    "listening": "Ouvindo… toque para terminar",
-    "finishing": "Finalizando…",
-    "transcribing": "Transcrevendo…",
-    "start": "Começar a ditar",
-    "stop": "Terminar de ditar",
-    "cancel": "Cancelar"
-  },
-  "output": {
-    "label": "Enviar texto para",
-    "desktop": "Computador",
-    "phone": "Só no celular",
-    "desktopHint": "Digitado onde está o cursor em {{name}}.",
-    "phoneHint": "Mostrado aqui e copiado para a área de transferência.",
-    "notAllowedHint": "{{name}} não permite que este celular digite nele. Para mudar isso, ative Pode Digitar Aqui para este celular no Handy Remote do computador."
-  },
-  "transcripts": {
-    "empty": "O que você ditar aparece aqui.",
-    "copy": "Copiar",
-    "copied": "Copiado",
-    "share": "Compartilhar",
-    "pasted": "Digitado no seu computador",
-    "notPasted": "Não digitado no seu computador",
-    "clear": "Limpar"
-  },
-  "notices": {
-    "noSpeech": "Nada foi ouvido.",
-    "micDenied": "O Handy precisa do microfone. Permita nas configurações do celular.",
-    "micUnavailable": "Não foi possível iniciar o microfone.",
-    "connectionLost": "A conexão caiu, então essa gravação não foi transcrita.",
-    "busy": "Seu computador está ocupado com outro ditado.",
-    "no_model": "O Handy no seu computador não tem um modelo selecionado.",
-    "transcription_failed": "Seu computador não conseguiu transcrever isso.",
-    "paste_failed": "Seu computador não conseguiu digitar o texto, então ele está só aqui.",
-    "too_long": "O limite de duração foi atingido, então o ditado foi finalizado para você.",
-    "generic": "Algo deu errado no seu computador."
-  },
   "settings": {
     "title": "Configurações",
     "computer": "Computador pareado",
@@ -88,8 +49,7 @@
     "unpairConfirm": "Desparear de {{name}}? Você vai precisar escanear um novo código para ditar de novo.",
     "unpairNote": "{{name}} tira este celular da própria lista se estiver acessível agora. Caso contrário, despareie-o lá, no Handy Remote.",
     "confirm": "Desparear",
-    "cancel": "Cancelar",
-    "close": "Fechar"
+    "cancel": "Cancelar"
   },
   "keyboard": {
     "title": "Dite em Qualquer App",

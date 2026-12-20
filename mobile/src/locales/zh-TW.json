@@ -41,45 +41,6 @@
     "pairAgain": "重新配對",
     "yourComputer": "您的電腦"
   },
-  "record": {
-    "tapToStart": "輕觸開始聽寫",
-    "starting": "正在啟動…",
-    "listening": "正在聆聽… 輕觸結束",
-    "finishing": "正在結束…",
-    "transcribing": "正在轉錄…",
-    "start": "開始聽寫",
-    "stop": "結束聽寫",
-    "cancel": "取消"
-  },
-  "output": {
-    "label": "文字傳送到",
-    "desktop": "電腦",
-    "phone": "僅手機",
-    "desktopHint": "輸入到 {{name}} 上游標所在的位置。",
-    "phoneHint": "顯示在這裡，並複製到剪貼簿。",
-    "notAllowedHint": "{{name}} 不允許這支手機在它上面輸入。若要變更，請在電腦的 Handy Remote 中為這支手機開啟「可在此輸入」。"
-  },
-  "transcripts": {
-    "empty": "您聽寫的內容會顯示在這裡。",
-    "copy": "複製",
-    "copied": "已複製",
-    "share": "分享",
-    "pasted": "已輸入到電腦",
-    "notPasted": "未輸入到電腦",
-    "clear": "清除"
-  },
-  "notices": {
-    "noSpeech": "沒有聽到任何內容。",
-    "micDenied": "Handy 需要使用麥克風。請在手機設定中允許。",
-    "micUnavailable": "無法啟動麥克風。",
-    "connectionLost": "連線已中斷，因此該錄音未被轉錄。",
-    "busy": "您的電腦正忙於另一次聽寫。",
-    "no_model": "電腦上的 Handy 尚未選擇模型。",
-    "transcription_failed": "您的電腦無法轉錄這段內容。",
-    "paste_failed": "您的電腦無法輸入這段文字，因此它只保留在這裡。",
-    "too_long": "已達到長度上限，因此已自動結束。",
-    "generic": "您的電腦發生了問題。"
-  },
   "settings": {
     "title": "設定",
     "computer": "已配對的電腦",
@@ -88,8 +49,7 @@
     "unpairConfirm": "要取消與 {{name}} 的配對嗎？之後需要掃描新的配對碼才能再次聽寫。",
     "unpairNote": "如果現在能連線到 {{name}}，它會把這支手機從自己的清單中移除。否則請在那台電腦的 Handy Remote 中取消配對。",
     "confirm": "取消配對",
-    "cancel": "取消",
-    "close": "關閉"
+    "cancel": "取消"
   },
   "keyboard": {
     "title": "在任何應用程式中聽寫",

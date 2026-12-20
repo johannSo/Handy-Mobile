@@ -41,45 +41,6 @@
     "pairAgain": "Sandingkan Lagi",
     "yourComputer": "komputer Anda"
   },
-  "record": {
-    "tapToStart": "Ketuk untuk mendikte",
-    "starting": "Memulai…",
-    "listening": "Mendengarkan… ketuk untuk selesai",
-    "finishing": "Menyelesaikan…",
-    "transcribing": "Mentranskripsi…",
-    "start": "Mulai mendikte",
-    "stop": "Selesai mendikte",
-    "cancel": "Batal"
-  },
-  "output": {
-    "label": "Kirim teks ke",
-    "desktop": "Komputer",
-    "phone": "Hanya ponsel",
-    "desktopHint": "Diketik di posisi kursor di {{name}}.",
-    "phoneHint": "Ditampilkan di sini dan disalin ke papan klip.",
-    "notAllowedHint": "Ponsel ini tidak diizinkan mengetik di {{name}}. Untuk mengubahnya, aktifkan Boleh Mengetik di Sini untuk ponsel ini di Handy Remote pada komputer."
-  },
-  "transcripts": {
-    "empty": "Hasil dikte Anda muncul di sini.",
-    "copy": "Salin",
-    "copied": "Disalin",
-    "share": "Bagikan",
-    "pasted": "Diketik di komputer Anda",
-    "notPasted": "Tidak diketik di komputer Anda",
-    "clear": "Hapus"
-  },
-  "notices": {
-    "noSpeech": "Tidak ada yang terdengar.",
-    "micDenied": "Handy memerlukan mikrofon. Izinkan di pengaturan ponsel Anda.",
-    "micUnavailable": "Mikrofon tidak dapat dimulai.",
-    "connectionLost": "Koneksi terputus, jadi rekaman itu tidak ditranskripsi.",
-    "busy": "Komputer Anda sedang sibuk dengan dikte lain.",
-    "no_model": "Belum ada model yang dipilih di Handy pada komputer Anda.",
-    "transcription_failed": "Komputer Anda tidak dapat mentranskripsinya.",
-    "paste_failed": "Komputer Anda tidak dapat mengetik teksnya, jadi teks hanya ada di sini.",
-    "too_long": "Rekaman mencapai batas panjang, jadi diselesaikan secara otomatis.",
-    "generic": "Terjadi kesalahan di komputer Anda."
-  },
   "settings": {
     "title": "Pengaturan",
     "computer": "Komputer tersanding",
@@ -88,8 +49,7 @@
     "unpairConfirm": "Lepas sandingan dari {{name}}? Anda perlu memindai kode baru untuk mendikte lagi.",
     "unpairNote": "Jika dapat dijangkau sekarang, {{name}} menghapus ponsel ini dari daftarnya. Jika tidak, lepas sandingannya di sana, di Handy Remote.",
     "confirm": "Lepas Sandingan",
-    "cancel": "Batal",
-    "close": "Tutup"
+    "cancel": "Batal"
   },
   "keyboard": {
     "title": "Dikte di Aplikasi Apa Pun",

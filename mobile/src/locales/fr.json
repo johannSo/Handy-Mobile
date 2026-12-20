@@ -41,45 +41,6 @@
     "pairAgain": "Associer de nouveau",
     "yourComputer": "votre ordinateur"
   },
-  "record": {
-    "tapToStart": "Touchez pour dicter",
-    "starting": "Démarrage…",
-    "listening": "Écoute… touchez pour terminer",
-    "finishing": "Finalisation…",
-    "transcribing": "Transcription…",
-    "start": "Commencer à dicter",
-    "stop": "Terminer la dictée",
-    "cancel": "Annuler"
-  },
-  "output": {
-    "label": "Envoyer le texte vers",
-    "desktop": "Ordinateur",
-    "phone": "Téléphone uniquement",
-    "desktopHint": "Écrit là où se trouve le curseur sur {{name}}.",
-    "phoneHint": "Affiché ici et copié dans le presse-papiers.",
-    "notAllowedHint": "{{name}} n'autorise pas ce téléphone à y écrire. Pour changer cela, activez Peut écrire ici pour ce téléphone dans Handy Remote sur l'ordinateur."
-  },
-  "transcripts": {
-    "empty": "Ce que vous dictez apparaît ici.",
-    "copy": "Copier",
-    "copied": "Copié",
-    "share": "Partager",
-    "pasted": "Écrit sur votre ordinateur",
-    "notPasted": "Non écrit sur votre ordinateur",
-    "clear": "Effacer"
-  },
-  "notices": {
-    "noSpeech": "Rien n'a été entendu.",
-    "micDenied": "Handy a besoin du microphone. Autorisez-le dans les réglages de votre téléphone.",
-    "micUnavailable": "Impossible de démarrer le microphone.",
-    "connectionLost": "La connexion a été interrompue, cet enregistrement n'a donc pas été transcrit.",
-    "busy": "Votre ordinateur est occupé par une autre dictée.",
-    "no_model": "Aucun modèle n'est sélectionné dans Handy sur votre ordinateur.",
-    "transcription_failed": "Votre ordinateur n'a pas pu transcrire cet enregistrement.",
-    "paste_failed": "Votre ordinateur n'a pas pu écrire le texte, il n'est donc disponible qu'ici.",
-    "too_long": "La durée maximale a été atteinte, la dictée a donc été terminée pour vous.",
-    "generic": "Un problème est survenu sur votre ordinateur."
-  },
   "settings": {
     "title": "Réglages",
     "computer": "Ordinateur associé",
@@ -88,8 +49,7 @@
     "unpairConfirm": "Dissocier de {{name}} ? Vous devrez scanner un nouveau code pour dicter de nouveau.",
     "unpairNote": "{{name}} retire ce téléphone de sa liste s'il est joignable maintenant. Sinon, dissociez-le là-bas, dans Handy Remote.",
     "confirm": "Dissocier",
-    "cancel": "Annuler",
-    "close": "Fermer"
+    "cancel": "Annuler"
   },
   "keyboard": {
     "title": "Dicter dans n'importe quelle application",

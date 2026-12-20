@@ -41,45 +41,6 @@
     "pairAgain": "Opnieuw koppelen",
     "yourComputer": "je computer"
   },
-  "record": {
-    "tapToStart": "Tik om te dicteren",
-    "starting": "Starten…",
-    "listening": "Luisteren… tik om af te ronden",
-    "finishing": "Afronden…",
-    "transcribing": "Transcriberen…",
-    "start": "Dicteren starten",
-    "stop": "Dicteren afronden",
-    "cancel": "Annuleren"
-  },
-  "output": {
-    "label": "Tekst sturen naar",
-    "desktop": "Computer",
-    "phone": "Alleen telefoon",
-    "desktopHint": "Wordt getypt waar de cursor staat op {{name}}.",
-    "phoneHint": "Wordt hier getoond en naar het klembord gekopieerd.",
-    "notAllowedHint": "Deze telefoon mag niet typen op {{name}}. Wil je dat wijzigen, zet dan op de computer onder Handy Remote Mag hier typen aan voor deze telefoon."
-  },
-  "transcripts": {
-    "empty": "Wat je dicteert, verschijnt hier.",
-    "copy": "Kopiëren",
-    "copied": "Gekopieerd",
-    "share": "Delen",
-    "pasted": "Getypt op je computer",
-    "notPasted": "Niet getypt op je computer",
-    "clear": "Wissen"
-  },
-  "notices": {
-    "noSpeech": "Er is niets gehoord.",
-    "micDenied": "Handy heeft de microfoon nodig. Sta dat toe in de instellingen van je telefoon.",
-    "micUnavailable": "De microfoon kon niet worden gestart.",
-    "connectionLost": "De verbinding viel weg, dus die opname is niet getranscribeerd.",
-    "busy": "Je computer is bezig met een ander dictaat.",
-    "no_model": "In Handy op je computer is geen model geselecteerd.",
-    "transcription_failed": "Je computer kon dat niet transcriberen.",
-    "paste_failed": "Je computer kon de tekst niet typen, dus die staat alleen hier.",
-    "too_long": "De maximale lengte is bereikt, dus het dicteren is voor je afgerond.",
-    "generic": "Er ging iets mis op je computer."
-  },
   "settings": {
     "title": "Instellingen",
     "computer": "Gekoppelde computer",
@@ -88,8 +49,7 @@
     "unpairConfirm": "Ontkoppelen van {{name}}? Je moet een nieuwe code scannen om weer te dicteren.",
     "unpairNote": "Als {{name}} nu bereikbaar is, wordt deze telefoon daar van de lijst gehaald. Ontkoppel hem anders daar, onder Handy Remote.",
     "confirm": "Ontkoppelen",
-    "cancel": "Annuleren",
-    "close": "Sluiten"
+    "cancel": "Annuleren"
   },
   "keyboard": {
     "title": "Dicteren in elke app",

@@ -41,45 +41,6 @@
     "pairAgain": "Spárovat znovu",
     "yourComputer": "váš počítač"
   },
-  "record": {
-    "tapToStart": "Klepnutím začnete diktovat",
-    "starting": "Spouštění…",
-    "listening": "Poslouchám… klepnutím dokončíte",
-    "finishing": "Dokončování…",
-    "transcribing": "Přepisuje se…",
-    "start": "Začít diktovat",
-    "stop": "Dokončit diktování",
-    "cancel": "Zrušit"
-  },
-  "output": {
-    "label": "Odesílat text do",
-    "desktop": "Počítač",
-    "phone": "Pouze telefon",
-    "desktopHint": "Píše se tam, kde je kurzor ({{name}}).",
-    "phoneHint": "Zobrazí se zde a zkopíruje se do schránky.",
-    "notAllowedHint": "{{name}} tomuto telefonu nedovoluje na něm psát. Chcete-li to změnit, zapněte pro tento telefon volbu Může sem psát v sekci Handy Remote na počítači."
-  },
-  "transcripts": {
-    "empty": "Zde se zobrazí, co nadiktujete.",
-    "copy": "Kopírovat",
-    "copied": "Zkopírováno",
-    "share": "Sdílet",
-    "pasted": "Napsáno na počítači",
-    "notPasted": "Nenapsáno na počítači",
-    "clear": "Vymazat"
-  },
-  "notices": {
-    "noSpeech": "Nic nebylo slyšet.",
-    "micDenied": "Handy potřebuje mikrofon. Povolte ho v nastavení telefonu.",
-    "micUnavailable": "Mikrofon se nepodařilo spustit.",
-    "connectionLost": "Spojení se přerušilo, takže tato nahrávka nebyla přepsána.",
-    "busy": "Váš počítač je zaneprázdněn jiným diktováním.",
-    "no_model": "Handy na vašem počítači nemá vybraný žádný model.",
-    "transcription_failed": "Váš počítač to nedokázal přepsat.",
-    "paste_failed": "Váš počítač nedokázal text napsat, takže je jen zde.",
-    "too_long": "Byl dosažen limit délky, takže se diktování ukončilo za vás.",
-    "generic": "Na vašem počítači se něco pokazilo."
-  },
   "settings": {
     "title": "Nastavení",
     "computer": "Spárovaný počítač",
@@ -88,8 +49,7 @@
     "unpairConfirm": "Zrušit spárování ({{name}})? Abyste mohli znovu diktovat, budete muset naskenovat nový kód.",
     "unpairNote": "Pokud je {{name}} právě dostupný, odebere tento telefon ze svého seznamu. Jinak zrušte spárování tam, v sekci Handy Remote.",
     "confirm": "Zrušit spárování",
-    "cancel": "Zrušit",
-    "close": "Zavřít"
+    "cancel": "Zrušit"
   },
   "keyboard": {
     "title": "Diktujte do libovolné aplikace",

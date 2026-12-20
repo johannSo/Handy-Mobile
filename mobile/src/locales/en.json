@@ -41,45 +41,6 @@
     "pairAgain": "Pair Again",
     "yourComputer": "your computer"
   },
-  "record": {
-    "tapToStart": "Tap to dictate",
-    "starting": "Starting…",
-    "listening": "Listening… tap to finish",
-    "finishing": "Finishing…",
-    "transcribing": "Transcribing…",
-    "start": "Start dictating",
-    "stop": "Finish dictating",
-    "cancel": "Cancel"
-  },
-  "output": {
-    "label": "Send text to",
-    "desktop": "Computer",
-    "phone": "Phone only",
-    "desktopHint": "Typed where the cursor is on {{name}}.",
-    "phoneHint": "Shown here and copied to the clipboard.",
-    "notAllowedHint": "{{name}} doesn't let this phone type on it. To change that, turn on Can Type Here for this phone under Handy Remote on the computer."
-  },
-  "transcripts": {
-    "empty": "What you dictate appears here.",
-    "copy": "Copy",
-    "copied": "Copied",
-    "share": "Share",
-    "pasted": "Typed on your computer",
-    "notPasted": "Not typed on your computer",
-    "clear": "Clear"
-  },
-  "notices": {
-    "noSpeech": "Nothing was heard.",
-    "micDenied": "Handy needs the microphone. Allow it in your phone's settings.",
-    "micUnavailable": "The microphone couldn't be started.",
-    "connectionLost": "The connection dropped, so that recording wasn't transcribed.",
-    "busy": "Your computer is busy with another dictation.",
-    "no_model": "Handy on your computer has no model selected.",
-    "transcription_failed": "Your computer couldn't transcribe that.",
-    "paste_failed": "Your computer couldn't type the text, so it's only here.",
-    "too_long": "That reached the length limit, so it was finished for you.",
-    "generic": "Something went wrong on your computer."
-  },
   "settings": {
     "title": "Settings",
     "computer": "Paired computer",
@@ -88,8 +49,7 @@
     "unpairConfirm": "Unpair from {{name}}? You'll need to scan a new code to dictate again.",
     "unpairNote": "{{name}} takes this phone off its list if it can be reached now. Otherwise unpair it there, under Handy Remote.",
     "confirm": "Unpair",
-    "cancel": "Cancel",
-    "close": "Close"
+    "cancel": "Cancel"
   },
   "keyboard": {
     "title": "Dictate Into Any App",

@@ -41,45 +41,6 @@
     "pairAgain": "Yeniden Eşleştir",
     "yourComputer": "bilgisayarınız"
   },
-  "record": {
-    "tapToStart": "Dikte etmek için dokunun",
-    "starting": "Başlatılıyor…",
-    "listening": "Dinleniyor… bitirmek için dokunun",
-    "finishing": "Bitiriliyor…",
-    "transcribing": "Yazıya dökülüyor…",
-    "start": "Dikteyi başlat",
-    "stop": "Dikteyi bitir",
-    "cancel": "İptal"
-  },
-  "output": {
-    "label": "Metni şuraya gönder",
-    "desktop": "Bilgisayar",
-    "phone": "Yalnızca telefon",
-    "desktopHint": "{{name}} üzerinde imlecin olduğu yere yazılır.",
-    "phoneHint": "Burada gösterilir ve panoya kopyalanır.",
-    "notAllowedHint": "{{name}}, bu telefonun kendisine yazmasına izin vermiyor. Bunu değiştirmek için bilgisayarda Handy Remote altından bu telefon için Buraya Yazabilir'i açın."
-  },
-  "transcripts": {
-    "empty": "Dikte ettikleriniz burada görünür.",
-    "copy": "Kopyala",
-    "copied": "Kopyalandı",
-    "share": "Paylaş",
-    "pasted": "Bilgisayarınıza yazıldı",
-    "notPasted": "Bilgisayarınıza yazılmadı",
-    "clear": "Temizle"
-  },
-  "notices": {
-    "noSpeech": "Hiçbir şey duyulmadı.",
-    "micDenied": "Handy'nin mikrofona ihtiyacı var. Telefonunuzun ayarlarından izin verin.",
-    "micUnavailable": "Mikrofon başlatılamadı.",
-    "connectionLost": "Bağlantı koptuğu için bu kayıt yazıya dökülmedi.",
-    "busy": "Bilgisayarınız başka bir dikteyle meşgul.",
-    "no_model": "Bilgisayarınızdaki Handy'de seçili model yok.",
-    "transcription_failed": "Bilgisayarınız bunu yazıya dökemedi.",
-    "paste_failed": "Bilgisayarınız metni yazamadı, bu yüzden metin yalnızca burada.",
-    "too_long": "Uzunluk sınırına ulaşıldığı için dikte sizin yerinize bitirildi.",
-    "generic": "Bilgisayarınızda bir sorun oluştu."
-  },
   "settings": {
     "title": "Ayarlar",
     "computer": "Eşleştirilmiş bilgisayar",
@@ -88,8 +49,7 @@
     "unpairConfirm": "{{name}} ile eşleştirme kaldırılsın mı? Yeniden dikte etmek için yeni bir kod taramanız gerekecek.",
     "unpairNote": "Şu anda ulaşılabiliyorsa {{name}} bu telefonu listesinden kaldırır. Ulaşılamıyorsa telefonun eşleştirmesini orada, Handy Remote altından kaldırın.",
     "confirm": "Eşleştirmeyi Kaldır",
-    "cancel": "İptal",
-    "close": "Kapat"
+    "cancel": "İptal"
   },
   "keyboard": {
     "title": "Her Uygulamada Dikte Edin",

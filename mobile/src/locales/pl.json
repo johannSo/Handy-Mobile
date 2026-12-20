@@ -41,45 +41,6 @@
     "pairAgain": "Sparuj ponownie",
     "yourComputer": "Twój komputer"
   },
-  "record": {
-    "tapToStart": "Dotknij, aby dyktować",
-    "starting": "Uruchamianie…",
-    "listening": "Słucham… dotknij, aby zakończyć",
-    "finishing": "Kończenie…",
-    "transcribing": "Transkrypcja…",
-    "start": "Zacznij dyktować",
-    "stop": "Zakończ dyktowanie",
-    "cancel": "Anuluj"
-  },
-  "output": {
-    "label": "Wyślij tekst do",
-    "desktop": "Komputer",
-    "phone": "Tylko telefon",
-    "desktopHint": "Wpisywany tam, gdzie jest kursor ({{name}}).",
-    "phoneHint": "Wyświetlany tutaj i kopiowany do schowka.",
-    "notAllowedHint": "{{name}} nie pozwala temu telefonowi na nim pisać. Aby to zmienić, włącz dla tego telefonu opcję Może tu pisać w zakładce Handy Remote na komputerze."
-  },
-  "transcripts": {
-    "empty": "Tutaj pojawi się to, co podyktujesz.",
-    "copy": "Kopiuj",
-    "copied": "Skopiowano",
-    "share": "Udostępnij",
-    "pasted": "Wpisano na komputerze",
-    "notPasted": "Nie wpisano na komputerze",
-    "clear": "Wyczyść"
-  },
-  "notices": {
-    "noSpeech": "Nic nie usłyszano.",
-    "micDenied": "Handy potrzebuje mikrofonu. Zezwól na dostęp w ustawieniach telefonu.",
-    "micUnavailable": "Nie udało się uruchomić mikrofonu.",
-    "connectionLost": "Połączenie zostało przerwane, więc to nagranie nie zostało przetranskrybowane.",
-    "busy": "Twój komputer jest zajęty innym dyktowaniem.",
-    "no_model": "W Handy na komputerze nie wybrano modelu.",
-    "transcription_failed": "Komputer nie zdołał tego przetranskrybować.",
-    "paste_failed": "Komputer nie zdołał wpisać tekstu, więc jest on tylko tutaj.",
-    "too_long": "Osiągnięto limit długości, więc dyktowanie zostało zakończone automatycznie.",
-    "generic": "Coś poszło nie tak na komputerze."
-  },
   "settings": {
     "title": "Ustawienia",
     "computer": "Sparowany komputer",
@@ -88,8 +49,7 @@
     "unpairConfirm": "Usunąć parowanie ({{name}})? Aby znów dyktować, trzeba będzie zeskanować nowy kod.",
     "unpairNote": "Jeśli {{name}} jest teraz osiągalny, usunie ten telefon ze swojej listy. W przeciwnym razie usuń parowanie tam, w zakładce Handy Remote.",
     "confirm": "Usuń parowanie",
-    "cancel": "Anuluj",
-    "close": "Zamknij"
+    "cancel": "Anuluj"
   },
   "keyboard": {
     "title": "Dyktuj w dowolnej aplikacji",

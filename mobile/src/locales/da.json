@@ -41,45 +41,6 @@
     "pairAgain": "Par igen",
     "yourComputer": "din computer"
   },
-  "record": {
-    "tapToStart": "Tryk for at diktere",
-    "starting": "Starter…",
-    "listening": "Lytter… tryk for at afslutte",
-    "finishing": "Afslutter…",
-    "transcribing": "Transskriberer…",
-    "start": "Start diktering",
-    "stop": "Afslut diktering",
-    "cancel": "Annuller"
-  },
-  "output": {
-    "label": "Send tekst til",
-    "desktop": "Computeren",
-    "phone": "Kun telefonen",
-    "desktopHint": "Skrives der, hvor markøren er på {{name}}.",
-    "phoneHint": "Vises her og kopieres til udklipsholderen.",
-    "notAllowedHint": "Denne telefon må ikke skrive på {{name}}. Hvis du vil ændre det, skal du slå Må skrive her til for denne telefon under Handy Remote på computeren."
-  },
-  "transcripts": {
-    "empty": "Det, du dikterer, vises her.",
-    "copy": "Kopiér",
-    "copied": "Kopieret",
-    "share": "Del",
-    "pasted": "Skrevet på din computer",
-    "notPasted": "Ikke skrevet på din computer",
-    "clear": "Ryd"
-  },
-  "notices": {
-    "noSpeech": "Der blev ikke hørt noget.",
-    "micDenied": "Handy skal bruge mikrofonen. Giv tilladelse i telefonens indstillinger.",
-    "micUnavailable": "Mikrofonen kunne ikke startes.",
-    "connectionLost": "Forbindelsen blev afbrudt, så optagelsen blev ikke transskriberet.",
-    "busy": "Din computer er optaget af en anden diktering.",
-    "no_model": "Handy på din computer har ingen model valgt.",
-    "transcription_failed": "Din computer kunne ikke transskribere det.",
-    "paste_failed": "Din computer kunne ikke skrive teksten, så den er kun her.",
-    "too_long": "Længdegrænsen blev nået, så dikteringen blev afsluttet for dig.",
-    "generic": "Noget gik galt på din computer."
-  },
   "settings": {
     "title": "Indstillinger",
     "computer": "Parret computer",
@@ -88,8 +49,7 @@
     "unpairConfirm": "Fjern parringen med {{name}}? Du skal scanne en ny kode for at diktere igen.",
     "unpairNote": "Hvis {{name}} kan nås nu, bliver denne telefon fjernet fra listen der. Ellers skal du fjerne parringen der, under Handy Remote.",
     "confirm": "Fjern parring",
-    "cancel": "Annuller",
-    "close": "Luk"
+    "cancel": "Annuller"
   },
   "keyboard": {
     "title": "Diktér i enhver app",

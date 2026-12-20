@@ -41,45 +41,6 @@
     "pairAgain": "Associa di nuovo",
     "yourComputer": "il tuo computer"
   },
-  "record": {
-    "tapToStart": "Tocca per dettare",
-    "starting": "Avvio in corso…",
-    "listening": "In ascolto… tocca per terminare",
-    "finishing": "Chiusura in corso…",
-    "transcribing": "Trascrizione in corso…",
-    "start": "Inizia a dettare",
-    "stop": "Termina la dettatura",
-    "cancel": "Annulla"
-  },
-  "output": {
-    "label": "Invia il testo a",
-    "desktop": "Computer",
-    "phone": "Solo telefono",
-    "desktopHint": "Lo scrive {{name}}, dove si trova il cursore.",
-    "phoneHint": "Mostrato qui e copiato negli appunti.",
-    "notAllowedHint": "{{name}} non consente a questo telefono di scriverci. Per cambiare, attiva Può scrivere qui per questo telefono in Handy Remote, sul computer."
-  },
-  "transcripts": {
-    "empty": "Ciò che detti appare qui.",
-    "copy": "Copia",
-    "copied": "Copiato",
-    "share": "Condividi",
-    "pasted": "Scritto sul tuo computer",
-    "notPasted": "Non scritto sul tuo computer",
-    "clear": "Svuota"
-  },
-  "notices": {
-    "noSpeech": "Non è stato sentito nulla.",
-    "micDenied": "Handy ha bisogno del microfono. Consentilo nelle impostazioni del telefono.",
-    "micUnavailable": "Impossibile avviare il microfono.",
-    "connectionLost": "La connessione si è interrotta, quindi la registrazione non è stata trascritta.",
-    "busy": "Il tuo computer è occupato con un'altra dettatura.",
-    "no_model": "Handy sul tuo computer non ha un modello selezionato.",
-    "transcription_failed": "Il tuo computer non è riuscito a trascrivere.",
-    "paste_failed": "Il tuo computer non è riuscito a scrivere il testo, quindi è solo qui.",
-    "too_long": "È stato raggiunto il limite di durata, quindi la dettatura è stata terminata automaticamente.",
-    "generic": "Qualcosa è andato storto sul tuo computer."
-  },
   "settings": {
     "title": "Impostazioni",
     "computer": "Computer associato",
@@ -88,8 +49,7 @@
     "unpairConfirm": "Annullare l'associazione con {{name}}? Dovrai scansionare un nuovo codice per dettare di nuovo.",
     "unpairNote": "{{name}} toglie questo telefono dal proprio elenco se è raggiungibile ora. Altrimenti dissocialo lì, in Handy Remote.",
     "confirm": "Dissocia",
-    "cancel": "Annulla",
-    "close": "Chiudi"
+    "cancel": "Annulla"
   },
   "keyboard": {
     "title": "Detta in qualsiasi app",

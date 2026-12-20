@@ -1,10 +1,10 @@
 # Handy Mobile
 
-The phone half of [Handy Mobile](../README.md#handy-mobile): pair it with Handy on your computer, tap, talk, and the computer transcribes.
+The phone half of [Handy Mobile](../README.md#handy-mobile): pair it with Handy on your computer, then dictate into any app with the floating bubble or the Handy keyboard; the computer transcribes.
 
 On the phone it is called **Handy** and carries Handy's icon: the launcher name, the keyboard's name in Android's list and every string the user reads say Handy. "Handy Mobile" stays the project's name: this directory, the crate `handy-mobile` and the application id `com.pais.handy.mobile`, which must not change or the app stops being an update of itself.
 
-It is a separate Tauri 2 app. The Rust core (`src-tauri/src/lib.rs`) keeps the link to the desktop, using the `handy-link` crate shared with the desktop app. The WebView (`src/`) captures the microphone as 16 kHz mono PCM, hands each frame to the core, and draws the screens.
+It is a separate Tauri 2 app. The Rust core (`src-tauri/src/lib.rs`) keeps the link to the desktop, using the `handy-link` crate shared with the desktop app. The WebView (`src/`) draws pairing, the bubble and keyboard setup, and the settings screen; it doesn't record. Dictation happens in the bubble and the keyboard.
 
 ## The keyboard
 
@@ -97,7 +97,6 @@ cargo run --features client --example link-cli -- send speech.wav phone
 - On Android 17 and later, apps can't reach the local network until the user allows it, so the app asks for "Nearby devices" (`ACCESS_LOCAL_NETWORK`) at launch (`MainActivity.kt`). Without it every connection to the computer times out, even though the phone can ping it. The emulator doesn't show this unless the computer is addressed as `10.0.2.2`.
 - The QR scanner uses ML Kit with the barcode model bundled in the app (`com.google.mlkit:barcode-scanning` in `gen/android/app/build.gradle.kts`), so it works offline and without Google Play services. Release builds are minified; the keep rules ML Kit needs are in `gen/android/app/proguard-rules.pro`. Without them a release build can't start the scanner while a debug build can.
 
-- Recording only runs while the app is on screen: Android stops a WebView's microphone in the background, so leaving the app finishes the dictation.
 - The app follows the phone's language. Its strings are in `src/locales/<code>.json` (English is the source; a new file is a new language) and, for the keyboard and the bubble, which have no WebView, in `gen/android/app/src/main/res/values-<code>/strings.xml`. Android spells three codes its own way: `iw` for Hebrew, `in` for Indonesian and `zh-rTW` for Traditional Chinese.
 - The launcher icon is an adaptive icon (`res/mipmap-anydpi-v26/`): the hand from `src-tauri/icons/logo.png` as the foreground (`mipmap-*/ic_launcher_foreground.png`, 58 of the 108 dp so every launcher's mask clears it) over the icon's pink (`ic_launcher_background` in `values/colors.xml`).
 - The pairing secret is kept in the app's private storage.

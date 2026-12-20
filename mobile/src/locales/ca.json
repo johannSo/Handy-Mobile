@@ -41,45 +41,6 @@
     "pairAgain": "Torna a vincular",
     "yourComputer": "el vostre ordinador"
   },
-  "record": {
-    "tapToStart": "Toqueu per dictar",
-    "starting": "S'està iniciant…",
-    "listening": "Escoltant… toqueu per acabar",
-    "finishing": "S'està acabant…",
-    "transcribing": "S'està transcrivint…",
-    "start": "Comença a dictar",
-    "stop": "Acaba de dictar",
-    "cancel": "Cancel·la"
-  },
-  "output": {
-    "label": "Envia el text a",
-    "desktop": "Ordinador",
-    "phone": "Només el telèfon",
-    "desktopHint": "L'escriu {{name}}, on hi ha el cursor.",
-    "phoneHint": "Es mostra aquí i es copia al porta-retalls.",
-    "notAllowedHint": "{{name}} no permet que aquest telèfon hi escrigui. Per canviar-ho, activeu «Pot escriure aquí» per a aquest telèfon al Handy Remote de l'ordinador."
-  },
-  "transcripts": {
-    "empty": "El que dicteu apareix aquí.",
-    "copy": "Copia",
-    "copied": "Copiat",
-    "share": "Comparteix",
-    "pasted": "Escrit a l'ordinador",
-    "notPasted": "No escrit a l'ordinador",
-    "clear": "Neteja"
-  },
-  "notices": {
-    "noSpeech": "No s'ha sentit res.",
-    "micDenied": "El Handy necessita el micròfon. Permeteu-lo a la configuració del telèfon.",
-    "micUnavailable": "No s'ha pogut iniciar el micròfon.",
-    "connectionLost": "S'ha perdut la connexió i aquest enregistrament no s'ha transcrit.",
-    "busy": "L'ordinador està ocupat amb un altre dictat.",
-    "no_model": "El Handy de l'ordinador no té cap model seleccionat.",
-    "transcription_failed": "L'ordinador no ho ha pogut transcriure.",
-    "paste_failed": "L'ordinador no ha pogut escriure el text, de manera que només és aquí.",
-    "too_long": "S'ha arribat al límit de durada i el dictat s'ha acabat automàticament.",
-    "generic": "Alguna cosa ha anat malament a l'ordinador."
-  },
   "settings": {
     "title": "Configuració",
     "computer": "Ordinador vinculat",
@@ -88,8 +49,7 @@
     "unpairConfirm": "Voleu desfer la vinculació amb {{name}}? Haureu d'escanejar un codi nou per tornar a dictar.",
     "unpairNote": "{{name}} traurà aquest telèfon de la seva llista si ara s'hi pot accedir. Si no, desvinculeu-lo allà, al Handy Remote.",
     "confirm": "Desvincula",
-    "cancel": "Cancel·la",
-    "close": "Tanca"
+    "cancel": "Cancel·la"
   },
   "keyboard": {
     "title": "Dicteu a qualsevol aplicació",

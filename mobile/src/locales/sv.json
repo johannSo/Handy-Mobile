@@ -41,45 +41,6 @@
     "pairAgain": "Parkoppla igen",
     "yourComputer": "din dator"
   },
-  "record": {
-    "tapToStart": "Tryck för att diktera",
-    "starting": "Startar…",
-    "listening": "Lyssnar… tryck för att avsluta",
-    "finishing": "Avslutar…",
-    "transcribing": "Transkriberar…",
-    "start": "Börja diktera",
-    "stop": "Avsluta dikteringen",
-    "cancel": "Avbryt"
-  },
-  "output": {
-    "label": "Skicka text till",
-    "desktop": "Datorn",
-    "phone": "Endast telefonen",
-    "desktopHint": "Skrivs där markören är på {{name}}.",
-    "phoneHint": "Visas här och kopieras till urklipp.",
-    "notAllowedHint": "Den här telefonen får inte skriva på {{name}}. Om du vill ändra det slår du på Får skriva här för den här telefonen under Handy Remote på datorn."
-  },
-  "transcripts": {
-    "empty": "Det du dikterar visas här.",
-    "copy": "Kopiera",
-    "copied": "Kopierat",
-    "share": "Dela",
-    "pasted": "Skrevs på din dator",
-    "notPasted": "Skrevs inte på din dator",
-    "clear": "Rensa"
-  },
-  "notices": {
-    "noSpeech": "Inget hördes.",
-    "micDenied": "Handy behöver mikrofonen. Tillåt den i telefonens inställningar.",
-    "micUnavailable": "Det gick inte att starta mikrofonen.",
-    "connectionLost": "Anslutningen bröts, så inspelningen transkriberades inte.",
-    "busy": "Din dator är upptagen med en annan diktering.",
-    "no_model": "Handy på din dator har ingen modell vald.",
-    "transcription_failed": "Din dator kunde inte transkribera det.",
-    "paste_failed": "Din dator kunde inte skriva texten, så den finns bara här.",
-    "too_long": "Längdgränsen nåddes, så dikteringen avslutades åt dig.",
-    "generic": "Något gick fel på din dator."
-  },
   "settings": {
     "title": "Inställningar",
     "computer": "Parkopplad dator",
@@ -88,8 +49,7 @@
     "unpairConfirm": "Ta bort parkopplingen med {{name}}? Du måste skanna en ny kod för att diktera igen.",
     "unpairNote": "Om {{name}} går att nå nu tas den här telefonen bort från listan där. Annars tar du bort parkopplingen där, under Handy Remote.",
     "confirm": "Ta bort parkoppling",
-    "cancel": "Avbryt",
-    "close": "Stäng"
+    "cancel": "Avbryt"
   },
   "keyboard": {
     "title": "Diktera i vilken app som helst",

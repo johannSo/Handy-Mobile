@@ -41,45 +41,6 @@
     "pairAgain": "Vincular de nuevo",
     "yourComputer": "tu equipo"
   },
-  "record": {
-    "tapToStart": "Toca para dictar",
-    "starting": "Iniciando…",
-    "listening": "Escuchando… toca para terminar",
-    "finishing": "Terminando…",
-    "transcribing": "Transcribiendo…",
-    "start": "Empezar a dictar",
-    "stop": "Terminar de dictar",
-    "cancel": "Cancelar"
-  },
-  "output": {
-    "label": "Enviar texto a",
-    "desktop": "Equipo",
-    "phone": "Solo el teléfono",
-    "desktopHint": "Se escribe donde está el cursor en {{name}}.",
-    "phoneHint": "Se muestra aquí y se copia al portapapeles.",
-    "notAllowedHint": "{{name}} no permite que este teléfono escriba en él. Para cambiarlo, activa Puede escribir aquí para este teléfono en Handy Remote, en el equipo."
-  },
-  "transcripts": {
-    "empty": "Lo que dictes aparecerá aquí.",
-    "copy": "Copiar",
-    "copied": "Copiado",
-    "share": "Compartir",
-    "pasted": "Escrito en tu equipo",
-    "notPasted": "No escrito en tu equipo",
-    "clear": "Borrar"
-  },
-  "notices": {
-    "noSpeech": "No se oyó nada.",
-    "micDenied": "Handy necesita el micrófono. Permítelo en los ajustes de tu teléfono.",
-    "micUnavailable": "No se pudo iniciar el micrófono.",
-    "connectionLost": "Se perdió la conexión, así que esa grabación no se transcribió.",
-    "busy": "Tu equipo está ocupado con otro dictado.",
-    "no_model": "Handy no tiene ningún modelo seleccionado en tu equipo.",
-    "transcription_failed": "Tu equipo no pudo transcribir eso.",
-    "paste_failed": "Tu equipo no pudo escribir el texto, así que solo está aquí.",
-    "too_long": "Se alcanzó el límite de duración, así que el dictado se terminó automáticamente.",
-    "generic": "Algo salió mal en tu equipo."
-  },
   "settings": {
     "title": "Ajustes",
     "computer": "Equipo vinculado",
@@ -88,8 +49,7 @@
     "unpairConfirm": "¿Desvincular de {{name}}? Tendrás que escanear un código nuevo para volver a dictar.",
     "unpairNote": "{{name}} quitará este teléfono de su lista si se puede acceder a él ahora. Si no, desvincúlalo allí, en Handy Remote.",
     "confirm": "Desvincular",
-    "cancel": "Cancelar",
-    "close": "Cerrar"
+    "cancel": "Cancelar"
   },
   "keyboard": {
     "title": "Dicta en cualquier app",
