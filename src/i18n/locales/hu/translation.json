@@ -10,7 +10,11 @@
     "secureInputWarning": "⚠ A Biztonságos bevitel letiltotta a billentyűparancsokat",
     "language": "Nyelv",
     "autoLanguage": "Automatikus",
-    "otherLanguages": "További nyelvek"
+    "otherLanguages": "További nyelvek",
+    "transcribeWith": "Átírás ezzel",
+    "thisComputer": "Ez a számítógép",
+    "offline": "Nem érhető el",
+    "remote": "Handy Remote..."
   },
   "sidebar": {
     "general": "Általános",
@@ -19,7 +23,8 @@
     "postProcessing": "Utófeldolgozás",
     "history": "Előzmények",
     "debug": "Hibakeresés",
-    "about": "Névjegy"
+    "about": "Névjegy",
+    "remote": "Handy Remote"
   },
   "onboarding": {
     "customModelDescription": "Hivatalosan nem támogatott",
@@ -148,7 +153,8 @@
       "downloadInstead": "Váltás és letöltés ({{size}})",
       "pauses": "{{name}}: a letöltés {{percent}}%-nál szünetel",
       "resumeLater": "Ha újra kiválasztod, ott folytatódik, ahol abbamaradt",
-      "hint": "Letöltődik, amíg befejezed a beállítást"
+      "hint": "Letöltődik, amíg befejezed a beállítást",
+      "useAnotherComputer": "Helyette egy másik, Handyt futtató számítógép használata"
     },
     "demo": {
       "title": "Beszélj bármelyik alkalmazásban, egyetlen billentyűparanccsal",
@@ -217,6 +223,12 @@
     "linux": {
       "tryIt": "Nem működik? <guide>Linux beállítási útmutató</guide>",
       "done": "Más alkalmazásokban nem működik? <guide>Linux beállítási útmutató</guide>"
+    },
+    "connect": {
+      "title": "Másik számítógép használata",
+      "subtitle": "Annak a modellje írja át, amit itt mondasz, a hálózatodon keresztül.",
+      "hint": "A folytatáshoz párosíts egy számítógépet",
+      "paired": "Párosítva: {{name}}. Ennek a modellje írja át a diktálásodat."
     }
   },
   "modelTable": {
@@ -325,7 +337,8 @@
   },
   "settings": {
     "modelSettings": {
-      "title": "{{model}} beállításai"
+      "title": "{{model}} beállításai",
+      "remoteTitle": "{{model}} ({{computer}})"
     },
     "general": {
       "title": "Általános",
@@ -364,7 +377,8 @@
           "title": "Az Automatikus mód ki van kapcsolva",
           "oneLanguage": "A nyelveid közül csak egy működik ezzel a modellel",
           "undetectable": "Nem érhető el ezekkel: {{languages}}",
-          "noMatch": "A nyelveid közül egyik sem működik ezzel a modellel"
+          "noMatch": "A nyelveid közül egyik sem működik ezzel a modellel",
+          "remote": "A másik számítógép modellje nem tudja felismerni a nyelvet"
         },
         "detectorMissingTitle": "Az Automatikus módhoz külön letöltés kell",
         "detectorMissing": "Ez a modell nem tudja megmondani, milyen nyelven beszélsz. Az Automatikus módhoz egy kis nyelvfelismerő kell",
@@ -431,6 +445,107 @@
       "rescan": {
         "label": "Újrakeresés",
         "tooltip": "A modellek mappájába vagy a Hugging Face gyorsítótárába a Handyn kívül hozzáadott modellek keresése"
+      },
+      "remote": {
+        "withFallback": "Ennek a számítógépnek {{name}} végzi az átírást. Az itt kiválasztott modell akkor lép be, ha az nem érhető el.",
+        "withoutFallback": "Ennek a számítógépnek {{name}} végzi az átírást. Az itteni modellek addig nincsenek használatban."
+      }
+    },
+    "mobile": {
+      "intro": "A hálózatodon lévő telefonok és más számítógépek ennek a számítógépnek a modelljével diktálhatnak. A telefon rögzít, ez a számítógép írja át.",
+      "groups": {
+        "connection": "E számítógép megosztása",
+        "devices": "Távoli kapcsolatok",
+        "dictation": "Diktálás telefonról"
+      },
+      "enabled": {
+        "label": "Távoli kapcsolatok engedélyezése",
+        "description": "A párosított eszközök ezen a számítógépen keresztül diktálhatnak. Amíg ez be van kapcsolva, a Handy figyel rájuk a helyi hálózatodon."
+      },
+      "status": {
+        "title": "Állapot",
+        "description": "A cím, amelyre a párosított eszközök csatlakoznak. Ugyanazon a hálózaton kell lenniük, mint ez a számítógép.",
+        "off": "Ki",
+        "starting": "Indítás…",
+        "listening": "Figyel itt: {{address}}",
+        "noNetwork": "Nincs hálózati kapcsolat",
+        "failed": "Nem sikerült elindítani: {{error}}",
+        "alsoAt": "Itt is: {{addresses}}"
+      },
+      "port": {
+        "title": "Port",
+        "description": "A hálózati port, amelyre a párosított eszközök csatlakoznak. Ha nem tudnak csatlakozni, engedélyezd a tűzfaladon. Módosítás után az eszközöket újra párosítani kell.",
+        "confirmTitle": "Módosítod a portot erre: {{port}}?",
+        "confirm": "Minden párosított eszközt újra párosítani kell. Azon a porton keresik ezt a számítógépet, amely a párosításkor be volt állítva.",
+        "change": "Port módosítása"
+      },
+      "pair": {
+        "button": "Telefon párosítása",
+        "hint": "Párosításkor megjelenik egy kód, amelyet a másik eszközön beolvashatsz vagy beilleszthetsz.",
+        "turnOnFirst": "Eszköz párosításához engedélyezd a távoli kapcsolatokat.",
+        "title": "Telefon párosítása",
+        "description": "Nyisd meg a Handyt a telefonodon, és olvasd be ezt a kódot. A telefonnak ugyanazon a hálózaton kell lennie, mint ennek a számítógépnek.",
+        "qrAlt": "Párosítókód",
+        "expires": "A kód {{time}} múlva lejár",
+        "expired": "Ez a kód lejárt.",
+        "newCode": "Új kód",
+        "manual": "Nem sikerül beolvasni? Másold ki a kódot, és illeszd be a telefonon a Handyba.",
+        "copy": "Kód másolása",
+        "copied": "Párosítókód kimásolva",
+        "copyFailed": "Nem sikerült kimásolni a párosítókódot",
+        "done": "{{name}} párosítva",
+        "failed": "Nem sikerült párosítókódot létrehozni",
+        "computerButton": "Számítógép párosítása",
+        "computerTitle": "Számítógép párosítása",
+        "computerDescription": "A másik számítógépen nyisd meg a Handyt, lépj a Handy Remote oldalra, válaszd a Csatlakozás számítógéphez lehetőséget, és illeszd be ezt a kódot.",
+        "computerNote": "A párosított számítógép visszakapja a szöveget. Ide csak akkor gépelhet, ha engedélyezed.",
+        "turnOn": "Bekapcsolás",
+        "computerCarry": "Juttasd el oda magad, például üzenetben vagy jegyzetben. Amíg nincs felhasználva, kezeld jelszóként: csak egyszer működik."
+      },
+      "devices": {
+        "empty": "Ehhez a számítógéphez még semmi sincs párosítva.",
+        "connected": "Csatlakozva",
+        "dictating": "Diktál…",
+        "lastSeen": "Utoljára látva: {{time}}",
+        "never": "Még nem csatlakozott",
+        "rename": "Átnevezés",
+        "nameLabel": "Eszköz neve",
+        "renameFailed": "Nem sikerült átnevezni az eszközt",
+        "remove": "Párosítás megszüntetése",
+        "removeConfirmTitle": "{{name}}: megszünteted a párosítást?",
+        "removeConfirm": "Ez az eszköz nem tud majd ezen a számítógépen keresztül diktálni, amíg újra nem párosítod.",
+        "removeFailed": "Nem sikerült megszüntetni az eszköz párosítását",
+        "cancel": "Mégse",
+        "transcribing": "Átírás",
+        "canType": "Gépelhet ide",
+        "canTypeLabel": "Gépelés engedélyezése ezen a számítógépen: {{name}}",
+        "canTypeFailed": "Nem sikerült módosítani",
+        "emptyPhone": "Ha telefonról szeretnél diktálni, telepítsd rá a Handyt, majd válaszd a Telefon párosítása lehetőséget.",
+        "canTypeNote": "A Gépelhet ide beállítással az eszköz beillesztheti ezen a számítógépen, amit diktál. Enélkül a szöveg csak az eszközre kerül vissza."
+      },
+      "outputMode": {
+        "title": "A telefonos szöveg célja",
+        "description": "Ezzel indul a telefon. Minden telefon a saját képernyőjén válthat, és csak akkor gépel ide, ha be van kapcsolva neki a Gépelhet ide.",
+        "options": {
+          "desktop": "Ahol a kurzor van",
+          "phone": "Csak a telefonra"
+        }
+      },
+      "postProcess": {
+        "label": "Telefonos diktálás utófeldolgozása",
+        "description": "Utófeldolgozás futtatása azon, amit a telefonokról diktálnak.",
+        "unavailable": "Az Utófeldolgozás ki van kapcsolva. Kísérleti funkció, a Speciális oldalon találod.",
+        "openAdvanced": "Speciális megnyitása"
+      },
+      "model": {
+        "title": "Modell",
+        "description": "Ezzel írnak át a párosított telefonok és számítógépek: az ezen a számítógépen kiválasztott modellel.",
+        "none": "Nincs",
+        "download": "Tölts le egyet a Modellek oldalon"
+      },
+      "certificate": {
+        "title": "Tanúsítvány",
+        "description": "E számítógép tanúsítvány-ujjlenyomatának eleje. Egy ehhez párosított számítógép ugyanezt mutatja a Részletek alatt. Ha a kettő egyezik, közvetlenül egymással kommunikálnak, és semmi sincs közöttük."
       }
     },
     "languages": {
@@ -762,7 +877,8 @@
           "model": "Modell",
           "demo": "Bemutató",
           "try": "Próbáld ki",
-          "done": "Minden kész"
+          "done": "Minden kész",
+          "connect": "Csatlakozás"
         }
       },
       "onboardingRun": {
@@ -866,6 +982,12 @@
         "verdictOk": "A billentyűesemények rendesen eljutnak a Handyhez.",
         "verdictNoEvents": "Nem érkezett esemény. Nyomtál meg billentyűket a teszt alatt?",
         "failed": "A diagnosztika sikertelen: {{error}}"
+      },
+      "remoteLink": {
+        "title": "Távoli kapcsolat",
+        "description": "A kapcsolat azzal a számítógéppel, amely ennek a számítógépnek az átírást végzi.",
+        "simulateOffline": "Elérhetetlenség szimulálása",
+        "simulateOfflineDescription": "A másik számítógépnek küldött kérések úgy hiúsulnak meg, mintha nem lenne elérhető, így kipróbálhatod, mi történik ilyenkor."
       }
     },
     "about": {
@@ -900,6 +1022,88 @@
           "details": "A Handy helyi beszédfelismerése a transcribe.cpp-re és a ggml-re épül. Köszönet Georgi Gerganov és a közreműködők csodálatos munkájáért."
         }
       }
+    },
+    "remote": {
+      "engine": {
+        "title": "Átírás ezzel",
+        "thisComputer": "Ez a számítógép",
+        "anotherComputer": "Másik számítógép",
+        "busy": "A Handy átírás közben nem tud váltani, hogy mi végezze az átírást. Próbáld újra, ha végzett."
+      },
+      "state": {
+        "transcribing": "Átírás…",
+        "connectedModel": "Csatlakozva · {{model}}",
+        "noModel": "Csatlakozva · nincs letöltött modellje",
+        "connecting": "Csatlakozás…",
+        "offline": "Nem érhető el",
+        "rejected": "Már nincs párosítva",
+        "incompatible": "Frissítés szükséges",
+        "unused": "Nincs használatban",
+        "available": "Elérhető"
+      },
+      "row": {
+        "use": "Átírás ezzel: {{name}}",
+        "pairedAt": "Párosítva: {{time}}",
+        "selectFailed": "Nem sikerült átváltani erre a számítógépre",
+        "rename": "Átnevezés",
+        "nameLabel": "Számítógép neve",
+        "renameFailed": "Nem sikerült átnevezni a számítógépet",
+        "reconnect": "Újrapróbálás most",
+        "pairAgain": "Újrapárosítás",
+        "details": "Részletek",
+        "hostName": "Számítógép neve",
+        "address": "Cím",
+        "fingerprint": "Tanúsítvány",
+        "version": "Handy verzió",
+        "lastError": "Utolsó hiba",
+        "cancel": "Mégse",
+        "fingerprintHint": "A másik gép ugyanezt mutatja a Handy Remote oldalon.",
+        "unpairConfirm": "Ez a számítógép többé nem vele végzi az átírást. Ha most elérhető, leveszi ezt a számítógépet a saját listájáról; ha nem, ott szüntesd meg ennek a számítógépnek a párosítását, a Handy Remote oldalon.",
+        "unpairFailed": "Nem sikerült megszüntetni a számítógép párosítását",
+        "unpair": "Párosítás megszüntetése",
+        "unpairConfirmTitle": "{{name}}: megszünteted a párosítást?"
+      },
+      "incompatible": "{{name}} olyan Handy-verziót futtat, amely nem tud átírni ennek a számítógépnek. Frissítsd a Handyt mindkét számítógépen.",
+      "computers": {
+        "title": "Másik számítógép használata",
+        "description": "Egy másik, Handyt futtató számítógép a saját modelljével átírhatja, amit itt diktálsz.",
+        "empty": "Még nem csatlakoztál számítógéphez.",
+        "hint": "A másik számítógépen engedélyezni kell a távoli kapcsolatokat a Handy Remote oldalon.",
+        "add": "Csatlakozás számítógéphez"
+      },
+      "fallback": {
+        "label": "Visszaállás e számítógép modelljére",
+        "description": "Ha a másik számítógép alszik, foglalt vagy nem érhető el, itt történjen az átírás, és a Handy jelezze ezt.",
+        "noModel": "Ennek a számítógépnek nincs modellje, amelyre visszaállhatna.",
+        "getModel": "Tölts le egyet a Modellek oldalon"
+      },
+      "stays": "Csak a hang kerül a másik számítógépre, a nyelveddel, az egyéni szavaiddal és a töltelékszavak beállításával együtt. Az utófeldolgozás, az előzmények és a beillesztés ezen a gépen marad.",
+      "decidedElsewhere": "Az átírást végző számítógépen állítható be",
+      "add": {
+        "title": "Csatlakozás számítógéphez",
+        "steps": {
+          "open": "A másik számítógépen nyisd meg a Handyt, és lépj a Handy Remote oldalra.",
+          "share": "Kapcsold be a Távoli kapcsolatok engedélyezése beállítást, válaszd a Számítógép párosítása, majd a Kód másolása lehetőséget.",
+          "paste": "Juttasd el a kódot erre a számítógépre, például üzenetben vagy egy magadnak írt jegyzetben, és illeszd be ide. Egyszer működik, öt percig."
+        },
+        "placeholder": "handy://pair?…",
+        "codeLabel": "Párosítókód",
+        "pair": "Párosítás",
+        "pairing": "Párosítás…",
+        "done": "Párosítva: {{name}}. Ez a számítógép mostantól azzal végzi az átírást.",
+        "errors": {
+          "invalid_code": "Ez nem Handy-párosítókód.",
+          "expired_code": "A kód lejárt, vagy már felhasználták. Készíts újat a másik számítógépen.",
+          "incompatible": "A másik számítógépen futó Handy nem tud átírni ennek a gépnek. Frissítsd a Handyt mindkettőn.",
+          "rate_limited": "Túl sok próbálkozás. Várj egy percet, majd próbáld újra.",
+          "unreachable": "A másik számítógép nem érhető el. Ellenőrizd, hogy mindkettő ugyanazon a hálózaton van-e, és hogy a másik engedélyezi-e a távoli kapcsolatokat.",
+          "untrusted": "Valami más válaszolt a másik számítógép címén. Készíts új kódot, és próbáld újra.",
+          "self": "Ez a kód erről a számítógépről való. A másikon illeszd be.",
+          "failed": "A párosítás nem sikerült. Próbáld újra."
+        }
+      },
+      "open": "Handy Remote megnyitása",
+      "localOnly": "Csak akkor érvényes, ha ez a számítógép végzi az átírást"
     }
   },
   "footer": {
@@ -915,7 +1119,14 @@
     "portableUpdateMessage": "A hordozható telepítések nem frissíthetők automatikusan. Töltsd le lent a rendszeredhez való telepítőt, futtasd, és telepítsd ugyanabba a mappába: a Data/ mappa (beállítások, modellek, felvételek) a helyén marad.",
     "portableUpdateButton": "Telepítő letöltése",
     "portableUpdateBrowseMessage": "A hordozható telepítések nem frissíthetők automatikusan. Töltsd le a rendszeredhez való legújabb verziót a GitHub Releases oldalról, és telepítsd ugyanabba a mappába: a Data/ mappa (beállítások, modellek, felvételek) a helyén marad.",
-    "portableUpdateBrowseButton": "GitHub Releases megnyitása"
+    "portableUpdateBrowseButton": "GitHub Releases megnyitása",
+    "remote": {
+      "on": "Távoli kapcsolatok be",
+      "connected": "{{count}} csatlakozva",
+      "dictating": "{{name}} diktál",
+      "failed": "A távoli kapcsolatok nem működnek",
+      "manage": "Távoli kapcsolatok…"
+    }
   },
   "whatsNew": {
     "title": "A Handy v{{version}} újdonságai"
@@ -959,7 +1170,22 @@
     "filePostProcessFailedTitle": "Átírva utófeldolgozás nélkül",
     "filePostProcessFailed": "Az utófeldolgozás nem fejeződött be, ezért az eredeti átirat lett mentve.",
     "fileTranscriptionFailedTitle": "A fájl átírása sikertelen",
-    "transcriptionFailedTitle": "Az átírás sikertelen"
+    "mobileServerFailedTitle": "A Handy Remote nem indult el",
+    "mobileServerFailed": "A párosított eszközök nem tudnak csatlakozni. Lehet, hogy egy másik alkalmazás használja a portot; válassz másikat a Handy Remote oldalon.",
+    "mobileTranscriptionFailedTitle": "A telefonos diktálás sikertelen",
+    "transcriptionFailedTitle": "Az átírás sikertelen",
+    "remoteUnreachableTitle": "A másik gép nem érhető el",
+    "remoteUnreachable": "A Handy nem érte el a számítógépet, amellyel átír. Ellenőrizd, hogy be van-e kapcsolva, ugyanazon a hálózaton van-e, és engedélyezi-e a távoli kapcsolatokat.",
+    "remoteBusyTitle": "A másik gép foglalt",
+    "remoteBusy": "Valaki éppen diktál azon a számítógépen, amellyel ez a gép átír. Próbáld újra egy kicsit később.",
+    "remoteNoModelTitle": "A másik gépen nincs modell",
+    "remoteNoModel": "Azon a számítógépen, amellyel ez a gép átír, nincs modell. Tölts le egyet ott.",
+    "remoteRejectedTitle": "Párosítsd újra a gépet",
+    "remoteRejected": "A másik számítógép már nem ismeri ezt a gépet. Párosítsd őket újra a Handy Remote oldalon.",
+    "remoteIncompatibleTitle": "Frissítsd a Handyt mindkét gépen",
+    "remoteIncompatible": "A két számítógépen olyan Handy-verziók futnak, amelyek nem tudnak együttműködni. Frissítsd mindkettőt.",
+    "remoteFellBackTitle": "Átírva ezen a gépen",
+    "remoteFellBack": "A másik számítógépet nem lehetett használni, ezért ennek a számítógépnek a modellje írta át."
   },
   "notices": {
     "errorOne": "{{n}} hiba",
