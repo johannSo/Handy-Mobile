@@ -30,7 +30,6 @@ depends=(
   'libevdev'
   'libx11'
   'libxtst'
-  'openblas'
   'openssl'
   'vulkan-icd-loader'
   'webkit2gtk-4.1'

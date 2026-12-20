@@ -2,7 +2,7 @@ name: "Arch Linux Build"
 
 # Builds the Arch package (handy-<version>-1-x86_64.pkg.tar.zst) from
 # packaging/arch/PKGBUILD in an Arch Linux container, against Arch's own
-# WebKitGTK, OpenBLAS and Vulkan, and uploads it as a workflow artifact. Needs
+# WebKitGTK and Vulkan, and uploads it as a workflow artifact. Needs
 # no secrets.
 #
 # Runs only when started by hand or when a release is published. Publishing a
