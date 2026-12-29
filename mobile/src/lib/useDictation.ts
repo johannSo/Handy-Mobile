@@ -39,6 +39,12 @@ const HISTORY_KEY = "handy-mobile.transcripts";
 const MAX_HISTORY = 30;
 /** Kept recording after the tap, so the last syllable isn't cut off. */
 const STOP_TAIL_MS = 200;
+/**
+ * A tap this soon after the one that stopped a dictation is the second half
+ * of an accidental double tap. A short dictation can be back by then, and
+ * the tap would start another. `StopGuard.kt` does this for the bubble.
+ */
+const DOUBLE_TAP_MS = 600;
 
 const loadHistory = (): Transcript[] => {
   try {
@@ -80,6 +86,7 @@ export const useDictation = (snapshot: Snapshot, output: OutputMode | null) => {
   // Where the dictation under way was meant to go, for when its text
   // comes back.
   const wanted = useRef<OutputMode | null>(null);
+  const finishedAt = useRef(-Infinity);
 
   const connected = snapshot.link === "connected";
 
@@ -108,6 +115,7 @@ export const useDictation = (snapshot: Snapshot, output: OutputMode | null) => {
 
   const start = useCallback(async () => {
     if (micRef.current !== "idle" || !connected) return;
+    if (performance.now() - finishedAt.current < DOUBLE_TAP_MS) return;
     setNotice(null);
     setMic("starting");
     const mine = ++attempt.current;
@@ -147,6 +155,7 @@ export const useDictation = (snapshot: Snapshot, output: OutputMode | null) => {
 
   const finish = useCallback(async () => {
     if (micRef.current !== "recording") return;
+    finishedAt.current = performance.now();
     setMic("finishing");
     await new Promise((resolve) => setTimeout(resolve, STOP_TAIL_MS));
     await closeMic();

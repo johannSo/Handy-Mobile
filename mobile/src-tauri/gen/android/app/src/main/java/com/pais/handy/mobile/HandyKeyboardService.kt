@@ -47,6 +47,7 @@ class HandyKeyboardService : InputMethodService() {
   private var notice: String? = null
   private val clearNotice = Runnable { notice = null; render() }
   private var recorder: Recorder? = null
+  private val stopGuard = StopGuard()
 
   private var status: TextView? = null
   private var mic: ImageButton? = null
@@ -305,6 +306,7 @@ class HandyKeyboardService : InputMethodService() {
     checkSelfPermission(Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED
 
   private fun onMic() {
+    if (stopGuard.ignoresPress()) return
     when {
       phase == Phase.RECORDING -> finishDictation()
       phase == Phase.TRANSCRIBING -> {}
@@ -331,6 +333,7 @@ class HandyKeyboardService : InputMethodService() {
   }
 
   private fun finishDictation() {
+    stopGuard.stopped()
     // The recorder sends what it still holds, then tells the computer to
     // transcribe.
     recorder?.stop(send = true)

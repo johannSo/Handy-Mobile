@@ -20,11 +20,12 @@ To try it on the emulator: `adb shell ime enable com.pais.handy.mobile/.HandyKey
 
 ## The bubble
 
-A floating microphone at the side of the screen whenever a text field is in use, whatever the keyboard. Tap it to dictate and again to finish, or hold it and talk; holding it during a dictation cancels. It can be dragged anywhere and settles on the nearer side.
+A floating microphone at the side of the screen whenever a text field is in use, whatever the keyboard. Tap it to dictate and again to finish, or hold it and talk; holding it during a dictation, or while the text is on its way, cancels. A tap never cancels. It can be dragged anywhere and settles on the nearer side.
 
 - `gen/android/.../HandyBubbleService.kt` is an accessibility service: nothing else is told that a text field has focus, may draw over other apps without a further permission, or may type into them. It asks only for what that takes (`res/xml/bubble.xml`) and stays away from password fields and from Handy's own keyboard. It types through the input connection Android gives such a service from Android 13, and by setting the field's text before that.
 - `Blob.kt` is its body and how it moves: a ball joined to the wall by two fillets, which is what makes it stretch, let go and merge like water. It is drawn by windows touches pass through, a small one at rest and a full-screen one only while it is away from the wall; a third, the size of the ball, takes the touches.
 - Its link is the keyboard's code with its own instance and channel (`bubble`), open while the bubble is up and for a few seconds after. `Recorder.kt` is the microphone both share.
+- `StopGuard.kt` ignores whatever is pressed within 0.6 seconds of stopping, for the bubble and for the keyboard's microphone: an accidental double tap on stop must not lose what was said, nor start another dictation. The app's own microphone does the same in `useDictation.ts`.
 - The setup has a version (`SETUP_VERSION` in `src/lib/setup.ts`). Raise it when the setup gains a step, and people who went through the old one are offered the new one once.
 
 Android greys out the accessibility switch for an app installed from an APK until "Allow restricted settings" is chosen on the app's info page; the setup step explains this.

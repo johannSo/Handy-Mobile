@@ -60,6 +60,7 @@ class HandyBubbleService : AccessibilityService() {
   /** Recording only for as long as the finger stays down. */
   private var holding = false
   private var recorder: Recorder? = null
+  private val stopGuard = StopGuard()
 
   private lateinit var overlays: WindowManager
   private lateinit var blob: Blob
@@ -374,6 +375,8 @@ class HandyBubbleService : AccessibilityService() {
   private var grabX = 0f
   private var grabY = 0f
   private var longPressed = false
+  /** This press is the tail of a double tap on stop. It may still drag. */
+  private var pressIgnored = false
   /**
    * A drag has begun, but the blob holds still until the full-screen window
    * is up to draw it: two windows showing it mid-move would show it twice.
@@ -390,10 +393,11 @@ class HandyBubbleService : AccessibilityService() {
         grabX = blob.x - downX
         grabY = blob.y - downY
         longPressed = false
+        pressIgnored = stopGuard.ignoresPress()
         velocity?.recycle()
         velocity = VelocityTracker.obtain()
         blob.pressed = true
-        main.postDelayed(longPress, LONG_PRESS_MS)
+        if (!pressIgnored) main.postDelayed(longPress, LONG_PRESS_MS)
         animate()
       }
       MotionEvent.ACTION_MOVE -> {
@@ -432,7 +436,7 @@ class HandyBubbleService : AccessibilityService() {
             holding = false
             if (cancelled) cancelDictation() else finishDictation()
           }
-          !longPressed && !cancelled -> hit?.performClick()
+          !longPressed && !cancelled && !pressIgnored -> hit?.performClick()
         }
         velocity?.recycle()
         velocity = null
@@ -466,10 +470,9 @@ class HandyBubbleService : AccessibilityService() {
     hit?.performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP)
     when {
       phase == Phase.RECORDING -> finishDictation()
-      phase == Phase.TRANSCRIBING -> {
-        cancelDictation()
-        say(getString(R.string.bubble_cancelled))
-      }
+      // A second tap on stop must not throw away what was said. Holding the
+      // bubble is the way to cancel.
+      phase == Phase.TRANSCRIBING -> {}
       else -> startOrExplain(hold = false)
     }
   }
@@ -478,7 +481,7 @@ class HandyBubbleService : AccessibilityService() {
     longPressed = true
     hit?.performHapticFeedback(HapticFeedbackConstants.LONG_PRESS)
     when (phase) {
-      // A way out of a dictation started with a tap.
+      // The way out of a dictation, whether still talking or already done.
       Phase.RECORDING, Phase.TRANSCRIBING -> {
         cancelDictation()
         say(getString(R.string.bubble_cancelled))
@@ -521,6 +524,7 @@ class HandyBubbleService : AccessibilityService() {
 
   private fun finishDictation() {
     if (phase != Phase.RECORDING) return
+    stopGuard.stopped()
     // The recorder sends what it still holds, then tells the computer to
     // transcribe.
     recorder?.stop(send = true)
