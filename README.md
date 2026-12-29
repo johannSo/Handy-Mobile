@@ -92,6 +92,8 @@ Handy Mobile turns a phone into a microphone for Handy on your computer. The pho
 
 After that the phone connects on its own whenever both devices are on the same network, and finds the computer again if its address changes. **Handy Remote → Phone Text Goes To** chooses whether a phone's dictation is typed on the computer or only shown on the phone; the phone can override it per dictation. A phone only types on the computer while **Can Type Here** is on for it in the list of remote connections. Unpair a phone from the same tab, or from the phone: either side tells the other.
 
+A phone can be paired with several computers. Pair each one the same way, then tap the computer's name at the top of the app to choose where to dictate. What you say into the app is typed only on the computer you chose. The floating bubble and the keyboard type on the phone, so they use another paired computer when the chosen one is off. Every computer needs a model of its own.
+
 #### The Handy keyboard (Android)
 
 Handy Mobile is also a keyboard, so you can dictate into any app on your phone. Switch to it where you'd type, tap the microphone, talk, and tap again: your computer transcribes and the text is typed into the phone's text field.

@@ -41,6 +41,14 @@
     "pairAgain": "重新配對",
     "yourComputer": "您的電腦"
   },
+  "computers": {
+    "title": "您的電腦",
+    "hint": "此 App 中的麥克風會輸入到您在這裡選擇的電腦上。泡泡和鍵盤也會使用它；無法連線時，則使用此清單中的另一台電腦。",
+    "reachable": "可用",
+    "unreachable": "無法連線",
+    "choose": "選擇其他電腦",
+    "add": "配對其他電腦"
+  },
   "record": {
     "tapToStart": "輕觸開始聽寫",
     "starting": "正在啟動…",
@@ -82,10 +90,9 @@
   },
   "settings": {
     "title": "設定",
-    "computer": "已配對的電腦",
     "version": "Handy {{version}}",
     "unpair": "取消配對",
-    "unpairConfirm": "要取消與 {{name}} 的配對嗎？之後需要掃描新的配對碼才能再次聽寫。",
+    "unpairConfirm": "要取消與 {{name}} 的配對嗎？之後需要掃描新的配對碼才能再次使用它。",
     "unpairNote": "如果現在能連線到 {{name}}，它會把這支手機從自己的清單中移除。否則請在那台電腦的 Handy Remote 中取消配對。",
     "confirm": "取消配對",
     "cancel": "取消",

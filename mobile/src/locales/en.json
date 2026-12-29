@@ -41,6 +41,14 @@
     "pairAgain": "Pair Again",
     "yourComputer": "your computer"
   },
+  "computers": {
+    "title": "Your Computers",
+    "hint": "The microphone in this app types on the computer you choose here. The bubble and the keyboard use it too, or another one on this list when it can't be reached.",
+    "reachable": "Available",
+    "unreachable": "Not reachable",
+    "choose": "Choose Another Computer",
+    "add": "Pair Another Computer"
+  },
   "record": {
     "tapToStart": "Tap to dictate",
     "starting": "Starting…",
@@ -82,10 +90,9 @@
   },
   "settings": {
     "title": "Settings",
-    "computer": "Paired computer",
     "version": "Handy {{version}}",
     "unpair": "Unpair",
-    "unpairConfirm": "Unpair from {{name}}? You'll need to scan a new code to dictate again.",
+    "unpairConfirm": "Unpair from {{name}}? You'll need to scan a new code to use it again.",
     "unpairNote": "{{name}} takes this phone off its list if it can be reached now. Otherwise unpair it there, under Handy Remote.",
     "confirm": "Unpair",
     "cancel": "Cancel",

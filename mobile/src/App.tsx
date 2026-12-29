@@ -15,8 +15,8 @@ import { PairScreen } from "./screens/PairScreen";
 
 export const App: React.FC = () => {
   const snapshot = useLink();
-  // "Pair Again" from a phone the desktop no longer knows.
-  const [repairing, setRepairing] = useState(false);
+  // Pairing another computer, or again with one that forgot this phone.
+  const [pairing, setPairing] = useState(false);
 
   if (!snapshot) return null;
 
@@ -24,20 +24,16 @@ export const App: React.FC = () => {
     <>
       {/* Opaque behind the status bar, so nothing scrolls through the clock. */}
       <div className="status-bar-cover" />
-      <Screen
-        snapshot={snapshot}
-        repairing={repairing}
-        setRepairing={setRepairing}
-      />
+      <Screen snapshot={snapshot} pairing={pairing} setPairing={setPairing} />
     </>
   );
 };
 
 const Screen: React.FC<{
   snapshot: Snapshot;
-  repairing: boolean;
-  setRepairing: (repairing: boolean) => void;
-}> = ({ snapshot, repairing, setRepairing }) => {
+  pairing: boolean;
+  setPairing: (pairing: boolean) => void;
+}> = ({ snapshot, pairing, setPairing }) => {
   // The bubble and keyboard setup: offered once after pairing and once more
   // when it gains a step, opened from settings, or asked for by the bubble or
   // keyboard when it's missing something.
@@ -55,7 +51,7 @@ const Screen: React.FC<{
     return () => document.removeEventListener("visibilitychange", check);
   }, []);
 
-  const paired = snapshot.link !== "unpaired" && !repairing;
+  const paired = snapshot.link !== "unpaired" && !pairing;
   useEffect(() => {
     if (!paired || setupSeen() || !keyboardAvailable()) return;
     const before = setupVersionSeen();
@@ -76,13 +72,13 @@ const Screen: React.FC<{
     );
   }
 
-  if (snapshot.link === "unpaired" || repairing) {
+  if (snapshot.link === "unpaired" || pairing) {
     return (
       <PairScreen
-        onPaired={() => setRepairing(false)}
+        onPaired={() => setPairing(false)}
         onBack={
-          repairing && snapshot.link !== "unpaired"
-            ? () => setRepairing(false)
+          pairing && snapshot.link !== "unpaired"
+            ? () => setPairing(false)
             : undefined
         }
       />
@@ -92,7 +88,7 @@ const Screen: React.FC<{
   return (
     <MainScreen
       snapshot={snapshot}
-      onPairAgain={() => setRepairing(true)}
+      onPair={() => setPairing(true)}
       onKeyboardSetup={() => setSetup("opened")}
     />
   );

@@ -41,6 +41,14 @@
     "pairAgain": "Parear de Novo",
     "yourComputer": "seu computador"
   },
+  "computers": {
+    "title": "Seus Computadores",
+    "hint": "O microfone deste app digita no computador que você escolher aqui. A bolha e o teclado também o usam, ou outro desta lista quando não for possível alcançá-lo.",
+    "reachable": "Disponível",
+    "unreachable": "Fora de alcance",
+    "choose": "Escolher Outro Computador",
+    "add": "Parear Outro Computador"
+  },
   "record": {
     "tapToStart": "Toque para ditar",
     "starting": "Iniciando…",
@@ -82,10 +90,9 @@
   },
   "settings": {
     "title": "Configurações",
-    "computer": "Computador pareado",
     "version": "Handy {{version}}",
     "unpair": "Desparear",
-    "unpairConfirm": "Desparear de {{name}}? Você vai precisar escanear um novo código para ditar de novo.",
+    "unpairConfirm": "Desparear de {{name}}? Você vai precisar escanear um novo código para usá-lo de novo.",
     "unpairNote": "{{name}} tira este celular da própria lista se estiver acessível agora. Caso contrário, despareie-o lá, no Handy Remote.",
     "confirm": "Desparear",
     "cancel": "Cancelar",

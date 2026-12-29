@@ -41,6 +41,14 @@
     "pairAgain": "Parkoppla igen",
     "yourComputer": "din dator"
   },
+  "computers": {
+    "title": "Dina datorer",
+    "hint": "Mikrofonen i den här appen skriver på datorn du väljer här. Bubblan och tangentbordet använder den också, eller en annan i listan när den inte går att nå.",
+    "reachable": "Tillgänglig",
+    "unreachable": "Går inte att nå",
+    "choose": "Välj en annan dator",
+    "add": "Parkoppla en dator till"
+  },
   "record": {
     "tapToStart": "Tryck för att diktera",
     "starting": "Startar…",
@@ -82,10 +90,9 @@
   },
   "settings": {
     "title": "Inställningar",
-    "computer": "Parkopplad dator",
     "version": "Handy {{version}}",
     "unpair": "Ta bort parkoppling",
-    "unpairConfirm": "Ta bort parkopplingen med {{name}}? Du måste skanna en ny kod för att diktera igen.",
+    "unpairConfirm": "Ta bort parkopplingen med {{name}}? Du måste skanna en ny kod för att använda den igen.",
     "unpairNote": "Om {{name}} går att nå nu tas den här telefonen bort från listan där. Annars tar du bort parkopplingen där, under Handy Remote.",
     "confirm": "Ta bort parkoppling",
     "cancel": "Avbryt",

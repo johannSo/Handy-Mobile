@@ -41,6 +41,14 @@
     "pairAgain": "Sparuj ponownie",
     "yourComputer": "Twój komputer"
   },
+  "computers": {
+    "title": "Twoje komputery",
+    "hint": "Mikrofon w tej aplikacji wpisuje tekst na komputerze, który tu wybierzesz. Dymek i klawiatura też z niego korzystają albo z innego z tej listy, gdy nie można się z nim połączyć.",
+    "reachable": "Dostępny",
+    "unreachable": "Niedostępny",
+    "choose": "Wybierz inny komputer",
+    "add": "Sparuj kolejny komputer"
+  },
   "record": {
     "tapToStart": "Dotknij, aby dyktować",
     "starting": "Uruchamianie…",
@@ -82,10 +90,9 @@
   },
   "settings": {
     "title": "Ustawienia",
-    "computer": "Sparowany komputer",
     "version": "Handy {{version}}",
     "unpair": "Usuń parowanie",
-    "unpairConfirm": "Usunąć parowanie ({{name}})? Aby znów dyktować, trzeba będzie zeskanować nowy kod.",
+    "unpairConfirm": "Usunąć parowanie ({{name}})? Aby znów używać tego komputera, trzeba będzie zeskanować nowy kod.",
     "unpairNote": "Jeśli {{name}} jest teraz osiągalny, usunie ten telefon ze swojej listy. W przeciwnym razie usuń parowanie tam, w zakładce Handy Remote.",
     "confirm": "Usuń parowanie",
     "cancel": "Anuluj",

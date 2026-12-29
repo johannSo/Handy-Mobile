@@ -41,6 +41,14 @@
     "pairAgain": "Opnieuw koppelen",
     "yourComputer": "je computer"
   },
+  "computers": {
+    "title": "Je computers",
+    "hint": "De microfoon in deze app typt op de computer die je hier kiest. De bubbel en het toetsenbord gebruiken die ook, of een andere uit deze lijst als hij onbereikbaar is.",
+    "reachable": "Beschikbaar",
+    "unreachable": "Onbereikbaar",
+    "choose": "Andere computer kiezen",
+    "add": "Nog een computer koppelen"
+  },
   "record": {
     "tapToStart": "Tik om te dicteren",
     "starting": "Starten…",
@@ -82,10 +90,9 @@
   },
   "settings": {
     "title": "Instellingen",
-    "computer": "Gekoppelde computer",
     "version": "Handy {{version}}",
     "unpair": "Ontkoppelen",
-    "unpairConfirm": "Ontkoppelen van {{name}}? Je moet een nieuwe code scannen om weer te dicteren.",
+    "unpairConfirm": "Ontkoppelen van {{name}}? Je moet een nieuwe code scannen om deze computer weer te gebruiken.",
     "unpairNote": "Als {{name}} nu bereikbaar is, wordt deze telefoon daar van de lijst gehaald. Ontkoppel hem anders daar, onder Handy Remote.",
     "confirm": "Ontkoppelen",
     "cancel": "Annuleren",

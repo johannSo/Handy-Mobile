@@ -12,6 +12,7 @@ use std::net::{IpAddr, SocketAddr};
 use std::time::Duration;
 use tokio::net::TcpStream;
 use tokio::sync::mpsc;
+use tokio::task::JoinSet;
 use tokio::time::timeout;
 use tokio_rustls::client::TlsStream;
 use tokio_rustls::TlsConnector;
@@ -340,6 +341,71 @@ pub async fn connect_with(
         ServerMessage::Error { code, .. } => Err(LinkError::Refused(code)),
         _ => Err(LinkError::Handshake("unexpected answer to login".into())),
     }
+}
+
+/// Connects to whichever of several paired desktops answers, for work any of
+/// them can do. The first one is preferred: the others are only tried once
+/// it has failed, or hasn't answered within `head_start`, so one that is
+/// switched off doesn't hold things up.
+///
+/// Returns the desktop as [`connect`] leaves it, or why each one failed, in
+/// the order given.
+pub async fn connect_any(
+    desktops: &[Desktop],
+    channel: &str,
+    head_start: Duration,
+) -> Result<(Desktop, DesktopInfo, Link), Vec<LinkError>> {
+    let mut attempts = JoinSet::new();
+    let attempt = |attempts: &mut JoinSet<_>, index: usize| {
+        let mut desktop = desktops[index].clone();
+        let channel = channel.to_string();
+        attempts.spawn(async move {
+            let connected = connect(&mut desktop, &channel).await;
+            (index, connected.map(|(info, link)| (desktop, info, link)))
+        });
+    };
+    let mut errors: Vec<_> = desktops.iter().map(|_| LinkError::Closed).collect();
+    if desktops.is_empty() {
+        return Err(errors);
+    }
+
+    attempt(&mut attempts, 0);
+    let mut others_wait = desktops.len() > 1;
+    let head_start = tokio::time::sleep(head_start);
+    tokio::pin!(head_start);
+    loop {
+        tokio::select! {
+            finished = attempts.join_next() => match finished {
+                Some(Ok((_, Ok(connected)))) => return Ok(connected),
+                Some(Ok((index, Err(e)))) => errors[index] = e,
+                Some(Err(_)) => {}
+                None if !others_wait => return Err(errors),
+                None => {}
+            },
+            _ = &mut head_start, if others_wait => {}
+        }
+        if others_wait {
+            others_wait = false;
+            for index in 1..desktops.len() {
+                attempt(&mut attempts, index);
+            }
+        }
+    }
+}
+
+/// Whether something answers where a paired desktop should be, for a list to
+/// show. Nothing is asked of it: a connection that is closed at once, or the
+/// broadcast a reconnect uses.
+pub async fn answers(desktop: &Desktop, wait: Duration) -> bool {
+    for &ip in &desktop.addresses {
+        let connect = TcpStream::connect((ip, desktop.port));
+        if matches!(timeout(wait, connect).await, Ok(Ok(_))) {
+            return true;
+        }
+    }
+    crate::discovery::find(&desktop.desktop_id, desktop.port, &desktop.addresses, wait)
+        .await
+        .is_some()
 }
 
 /// Asks a paired desktop to forget this device, for when the device forgets

@@ -7,7 +7,8 @@
 //! pairing QR code ([`pairing::PairingPayload`]) and accepts no other.
 //!
 //! - `server` feature: [`server::Server`], what the desktop runs.
-//! - `client` feature: [`client`], what the phone runs.
+//! - `client` feature: [`client`], what the phone runs, and [`desktops`], the
+//!   ones it is paired with.
 
 pub mod discovery;
 pub mod pairing;
@@ -16,6 +17,8 @@ mod tls;
 
 #[cfg(feature = "client")]
 pub mod client;
+#[cfg(feature = "client")]
+pub mod desktops;
 #[cfg(feature = "server")]
 pub mod server;
 

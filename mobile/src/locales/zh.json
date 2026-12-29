@@ -41,6 +41,14 @@
     "pairAgain": "重新配对",
     "yourComputer": "您的电脑"
   },
+  "computers": {
+    "title": "您的电脑",
+    "hint": "此应用中的麦克风会输入到您在这里选择的电脑上。气泡和键盘也会使用它；无法连接时，则使用此列表中的另一台电脑。",
+    "reachable": "可用",
+    "unreachable": "无法连接",
+    "choose": "选择其他电脑",
+    "add": "配对其他电脑"
+  },
   "record": {
     "tapToStart": "轻触开始听写",
     "starting": "正在启动…",
@@ -82,10 +90,9 @@
   },
   "settings": {
     "title": "设置",
-    "computer": "已配对的电脑",
     "version": "Handy {{version}}",
     "unpair": "取消配对",
-    "unpairConfirm": "取消与 {{name}} 的配对？之后需要扫描新的配对码才能再次听写。",
+    "unpairConfirm": "取消与 {{name}} 的配对？之后需要扫描新的配对码才能再次使用它。",
     "unpairNote": "如果现在能连接到 {{name}}，它会把这部手机从自己的列表中移除。否则请在那台电脑的 Handy Remote 中取消配对。",
     "confirm": "取消配对",
     "cancel": "取消",

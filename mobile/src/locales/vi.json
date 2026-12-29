@@ -41,6 +41,14 @@
     "pairAgain": "Ghép nối lại",
     "yourComputer": "máy tính của bạn"
   },
+  "computers": {
+    "title": "Máy tính của bạn",
+    "hint": "Micrô trong ứng dụng này nhập văn bản trên máy tính bạn chọn ở đây. Bong bóng và bàn phím cũng dùng máy đó, hoặc một máy khác trong danh sách này khi không kết nối được.",
+    "reachable": "Sẵn sàng",
+    "unreachable": "Không kết nối được",
+    "choose": "Chọn máy tính khác",
+    "add": "Ghép nối máy tính khác"
+  },
   "record": {
     "tapToStart": "Nhấn để đọc chính tả",
     "starting": "Đang bắt đầu…",
@@ -82,10 +90,9 @@
   },
   "settings": {
     "title": "Cài đặt",
-    "computer": "Máy tính đã ghép nối",
     "version": "Handy {{version}}",
     "unpair": "Hủy ghép nối",
-    "unpairConfirm": "Hủy ghép nối với {{name}}? Bạn sẽ cần quét mã mới để đọc chính tả lại.",
+    "unpairConfirm": "Hủy ghép nối với {{name}}? Bạn sẽ cần quét mã mới để dùng lại máy này.",
     "unpairNote": "Nếu kết nối được ngay lúc này, {{name}} sẽ xóa điện thoại này khỏi danh sách của nó. Nếu không, hãy hủy ghép nối điện thoại trên máy đó, trong mục Handy Remote.",
     "confirm": "Hủy ghép nối",
     "cancel": "Hủy",

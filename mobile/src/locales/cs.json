@@ -41,6 +41,14 @@
     "pairAgain": "Spárovat znovu",
     "yourComputer": "váš počítač"
   },
+  "computers": {
+    "title": "Vaše počítače",
+    "hint": "Mikrofon v této aplikaci píše na počítači, který zde vyberete. Používá ho i bublina a klávesnice, nebo jiný z tohoto seznamu, když není dostupný.",
+    "reachable": "Dostupný",
+    "unreachable": "Nedostupný",
+    "choose": "Vybrat jiný počítač",
+    "add": "Spárovat další počítač"
+  },
   "record": {
     "tapToStart": "Klepnutím začnete diktovat",
     "starting": "Spouštění…",
@@ -82,10 +90,9 @@
   },
   "settings": {
     "title": "Nastavení",
-    "computer": "Spárovaný počítač",
     "version": "Handy {{version}}",
     "unpair": "Zrušit spárování",
-    "unpairConfirm": "Zrušit spárování ({{name}})? Abyste mohli znovu diktovat, budete muset naskenovat nový kód.",
+    "unpairConfirm": "Zrušit spárování ({{name}})? Abyste ho mohli znovu používat, budete muset naskenovat nový kód.",
     "unpairNote": "Pokud je {{name}} právě dostupný, odebere tento telefon ze svého seznamu. Jinak zrušte spárování tam, v sekci Handy Remote.",
     "confirm": "Zrušit spárování",
     "cancel": "Zrušit",

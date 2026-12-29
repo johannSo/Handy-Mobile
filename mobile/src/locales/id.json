@@ -41,6 +41,14 @@
     "pairAgain": "Sandingkan Lagi",
     "yourComputer": "komputer Anda"
   },
+  "computers": {
+    "title": "Komputer Anda",
+    "hint": "Mikrofon di aplikasi ini mengetik di komputer yang Anda pilih di sini. Gelembung dan keyboard juga memakainya, atau komputer lain di daftar ini saat komputer itu tidak dapat dijangkau.",
+    "reachable": "Tersedia",
+    "unreachable": "Tidak dapat dijangkau",
+    "choose": "Pilih Komputer Lain",
+    "add": "Sandingkan Komputer Lain"
+  },
   "record": {
     "tapToStart": "Ketuk untuk mendikte",
     "starting": "Memulai…",
@@ -82,10 +90,9 @@
   },
   "settings": {
     "title": "Pengaturan",
-    "computer": "Komputer tersanding",
     "version": "Handy {{version}}",
     "unpair": "Lepas Sandingan",
-    "unpairConfirm": "Lepas sandingan dari {{name}}? Anda perlu memindai kode baru untuk mendikte lagi.",
+    "unpairConfirm": "Lepas sandingan dari {{name}}? Anda perlu memindai kode baru untuk memakainya lagi.",
     "unpairNote": "Jika dapat dijangkau sekarang, {{name}} menghapus ponsel ini dari daftarnya. Jika tidak, lepas sandingannya di sana, di Handy Remote.",
     "confirm": "Lepas Sandingan",
     "cancel": "Batal",

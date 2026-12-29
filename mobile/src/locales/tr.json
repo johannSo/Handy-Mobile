@@ -41,6 +41,14 @@
     "pairAgain": "Yeniden Eşleştir",
     "yourComputer": "bilgisayarınız"
   },
+  "computers": {
+    "title": "Bilgisayarlarınız",
+    "hint": "Bu uygulamadaki mikrofon, burada seçtiğiniz bilgisayara yazar. Balon ve klavye de onu kullanır; ona ulaşılamadığında bu listeden başka birini kullanır.",
+    "reachable": "Kullanılabilir",
+    "unreachable": "Ulaşılamıyor",
+    "choose": "Başka Bir Bilgisayar Seç",
+    "add": "Başka Bir Bilgisayar Eşleştir"
+  },
   "record": {
     "tapToStart": "Dikte etmek için dokunun",
     "starting": "Başlatılıyor…",
@@ -82,10 +90,9 @@
   },
   "settings": {
     "title": "Ayarlar",
-    "computer": "Eşleştirilmiş bilgisayar",
     "version": "Handy {{version}}",
     "unpair": "Eşleştirmeyi Kaldır",
-    "unpairConfirm": "{{name}} ile eşleştirme kaldırılsın mı? Yeniden dikte etmek için yeni bir kod taramanız gerekecek.",
+    "unpairConfirm": "{{name}} ile eşleştirme kaldırılsın mı? Yeniden kullanmak için yeni bir kod taramanız gerekecek.",
     "unpairNote": "Şu anda ulaşılabiliyorsa {{name}} bu telefonu listesinden kaldırır. Ulaşılamıyorsa telefonun eşleştirmesini orada, Handy Remote altından kaldırın.",
     "confirm": "Eşleştirmeyi Kaldır",
     "cancel": "İptal",

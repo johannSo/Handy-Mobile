@@ -41,6 +41,14 @@
     "pairAgain": "Torna a vincular",
     "yourComputer": "el vostre ordinador"
   },
+  "computers": {
+    "title": "Els vostres ordinadors",
+    "hint": "El micròfon d'aquesta aplicació escriu a l'ordinador que trieu aquí. La bombolla i el teclat també el fan servir, o bé un altre d'aquesta llista quan no s'hi pot accedir.",
+    "reachable": "Disponible",
+    "unreachable": "No s'hi pot accedir",
+    "choose": "Tria un altre ordinador",
+    "add": "Vincula un altre ordinador"
+  },
   "record": {
     "tapToStart": "Toqueu per dictar",
     "starting": "S'està iniciant…",
@@ -82,10 +90,9 @@
   },
   "settings": {
     "title": "Configuració",
-    "computer": "Ordinador vinculat",
     "version": "Handy {{version}}",
     "unpair": "Desvincula",
-    "unpairConfirm": "Voleu desfer la vinculació amb {{name}}? Haureu d'escanejar un codi nou per tornar a dictar.",
+    "unpairConfirm": "Voleu desfer la vinculació amb {{name}}? Haureu d'escanejar un codi nou per tornar-lo a fer servir.",
     "unpairNote": "{{name}} traurà aquest telèfon de la seva llista si ara s'hi pot accedir. Si no, desvinculeu-lo allà, al Handy Remote.",
     "confirm": "Desvincula",
     "cancel": "Cancel·la",

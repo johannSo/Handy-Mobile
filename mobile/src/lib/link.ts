@@ -28,7 +28,16 @@ export type ErrorCode =
   | "too_long"
   | "bad_request";
 
+/** A computer this phone is paired with. */
+export interface Computer {
+  id: string;
+  name: string;
+}
+
 export interface Snapshot {
+  computers: Computer[];
+  /** The id of the chosen one. Everything below is about it. */
+  selected: string | null;
   link: LinkState;
   desktop_name: string | null;
   desktop_version: string | null;
@@ -65,7 +74,14 @@ export const getSnapshot = () => invoke<Snapshot>("get_snapshot");
 export const pair = (code: string, deviceName: string) =>
   invoke<void>("pair", { code, deviceName });
 
-export const unpair = () => invoke<void>("unpair");
+export const unpair = (id: string) => invoke<void>("unpair", { id });
+
+export const selectComputer = (id: string) =>
+  invoke<void>("select_computer", { id });
+
+/** Which of the computers not in use would answer now, by id. */
+export const checkComputers = () =>
+  invoke<Record<string, boolean>>("check_computers");
 
 export const reconnect = () => invoke<void>("reconnect");
 

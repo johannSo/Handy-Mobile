@@ -41,6 +41,14 @@
     "pairAgain": "Erneut koppeln",
     "yourComputer": "deinem Computer"
   },
+  "computers": {
+    "title": "Deine Computer",
+    "hint": "Das Mikrofon in dieser App tippt auf dem Computer, den du hier auswählst. Bubble und Tastatur nutzen ihn auch, oder einen anderen aus dieser Liste, wenn er nicht erreichbar ist.",
+    "reachable": "Verfügbar",
+    "unreachable": "Nicht erreichbar",
+    "choose": "Anderen Computer auswählen",
+    "add": "Weiteren Computer koppeln"
+  },
   "record": {
     "tapToStart": "Zum Diktieren tippen",
     "starting": "Wird gestartet…",
@@ -82,10 +90,9 @@
   },
   "settings": {
     "title": "Einstellungen",
-    "computer": "Gekoppelter Computer",
     "version": "Handy {{version}}",
     "unpair": "Entkoppeln",
-    "unpairConfirm": "Von {{name}} entkoppeln? Du musst einen neuen Code scannen, um wieder zu diktieren.",
+    "unpairConfirm": "Von {{name}} entkoppeln? Du musst einen neuen Code scannen, um ihn wieder zu nutzen.",
     "unpairNote": "Auf {{name}} wird dieses Smartphone von der Liste entfernt, wenn der Computer gerade erreichbar ist. Sonst entkopple es dort unter Handy Remote.",
     "confirm": "Entkoppeln",
     "cancel": "Abbrechen",

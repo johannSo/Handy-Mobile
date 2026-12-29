@@ -41,6 +41,14 @@
     "pairAgain": "Associer de nouveau",
     "yourComputer": "votre ordinateur"
   },
+  "computers": {
+    "title": "Vos ordinateurs",
+    "hint": "Le microphone de cette application écrit sur l'ordinateur que vous choisissez ici. La bulle et le clavier l'utilisent aussi, ou un autre de cette liste s'il est injoignable.",
+    "reachable": "Disponible",
+    "unreachable": "Injoignable",
+    "choose": "Choisir un autre ordinateur",
+    "add": "Associer un autre ordinateur"
+  },
   "record": {
     "tapToStart": "Touchez pour dicter",
     "starting": "Démarrage…",
@@ -82,10 +90,9 @@
   },
   "settings": {
     "title": "Réglages",
-    "computer": "Ordinateur associé",
     "version": "Handy {{version}}",
     "unpair": "Dissocier",
-    "unpairConfirm": "Dissocier de {{name}} ? Vous devrez scanner un nouveau code pour dicter de nouveau.",
+    "unpairConfirm": "Dissocier de {{name}} ? Vous devrez scanner un nouveau code pour l'utiliser de nouveau.",
     "unpairNote": "{{name}} retire ce téléphone de sa liste s'il est joignable maintenant. Sinon, dissociez-le là-bas, dans Handy Remote.",
     "confirm": "Dissocier",
     "cancel": "Annuler",

@@ -41,6 +41,14 @@
     "pairAgain": "Vincular de nuevo",
     "yourComputer": "tu equipo"
   },
+  "computers": {
+    "title": "Tus equipos",
+    "hint": "El micrófono de esta aplicación escribe en el equipo que elijas aquí. La burbuja y el teclado también lo usan, u otro de esta lista cuando no se puede acceder a él.",
+    "reachable": "Disponible",
+    "unreachable": "No accesible",
+    "choose": "Elegir otro equipo",
+    "add": "Vincular otro equipo"
+  },
   "record": {
     "tapToStart": "Toca para dictar",
     "starting": "Iniciando…",
@@ -82,10 +90,9 @@
   },
   "settings": {
     "title": "Ajustes",
-    "computer": "Equipo vinculado",
     "version": "Handy {{version}}",
     "unpair": "Desvincular",
-    "unpairConfirm": "¿Desvincular de {{name}}? Tendrás que escanear un código nuevo para volver a dictar.",
+    "unpairConfirm": "¿Desvincular de {{name}}? Tendrás que escanear un código nuevo para volver a usarlo.",
     "unpairNote": "{{name}} quitará este teléfono de su lista si se puede acceder a él ahora. Si no, desvincúlalo allí, en Handy Remote.",
     "confirm": "Desvincular",
     "cancel": "Cancelar",

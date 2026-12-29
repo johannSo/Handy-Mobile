@@ -5,7 +5,7 @@ import android.os.Looper
 import org.json.JSONObject
 
 /**
- * A connection to the computer for something that runs outside the app's
+ * A connection to a computer for something that runs outside the app's
  * window: the keyboard or the floating bubble. Each has its own. The work is
  * done in Rust (`src-tauri/src/keyboard.rs`); this passes calls down and
  * events back up.
@@ -17,7 +17,10 @@ class PhoneLink private constructor(private val id: Int) {
   private val main = Handler(Looper.getMainLooper())
   private var listening = false
 
-  /** Connects to the computer paired in [desktopFile], and reconnects as needed. */
+  /**
+   * Connects to a computer paired in [desktopFile], the chosen one if it can be
+   * reached, and reconnects as needed.
+   */
   fun open(desktopFile: String) {
     if (!listening) {
       listening = true

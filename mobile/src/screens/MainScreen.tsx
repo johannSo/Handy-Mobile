@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import {
   Check,
+  ChevronDown,
   ChevronRight,
   Copy,
   Keyboard,
@@ -14,10 +15,13 @@ import {
   Square,
   Trash2,
   X,
+  type LucideIcon,
 } from "lucide-react";
-import { reconnect, unpair, type OutputMode, type Snapshot } from "../lib/link";
+import { reconnect, type OutputMode, type Snapshot } from "../lib/link";
 import { keyboardAvailable, setupStatus } from "../lib/setup";
 import { useDictation, type Transcript } from "../lib/useDictation";
+import { ComputersSheet } from "./ComputersSheet";
+import { Sheet } from "./Sheet";
 
 const OUTPUT_KEY = "handy-mobile.output";
 
@@ -114,139 +118,87 @@ const TranscriptCard: React.FC<{ transcript: Transcript }> = ({
   );
 };
 
-const SettingsSheet: React.FC<{
-  snapshot: Snapshot;
-  onClose: () => void;
-  onKeyboardSetup: () => void;
-}> = ({ snapshot, onClose, onKeyboardSetup }) => {
-  const { t } = useTranslation();
-  const [confirming, setConfirming] = useState(false);
-  const name = snapshot.desktop_name || t("link.yourComputer");
-
-  return (
-    <div
-      className="fixed inset-0 z-20 flex items-end bg-black/50"
-      onClick={(event) => {
-        if (event.target === event.currentTarget) onClose();
-      }}
-    >
-      <div
-        role="dialog"
-        aria-modal="true"
-        aria-label={t("settings.title")}
-        className="safe-bottom w-full rounded-t-3xl bg-background px-6 pt-4"
-      >
-        <div className="flex items-center justify-between">
-          <h2 className="text-lg font-semibold">{t("settings.title")}</h2>
-          <button
-            type="button"
-            onClick={onClose}
-            aria-label={t("settings.close")}
-            className="-me-2 rounded-full p-2 text-ink-2 active:bg-wash"
-          >
-            <X className="h-5 w-5" />
-          </button>
-        </div>
-
-        <div className="mt-4 flex items-center gap-3 rounded-2xl border border-line px-4 py-3">
-          <Laptop className="h-6 w-6 shrink-0 text-ink-2" />
-          <div className="min-w-0">
-            <p className="text-xs text-ink-3">{t("settings.computer")}</p>
-            <p className="truncate text-base font-medium">{name}</p>
-            {snapshot.desktop_version && (
-              <p className="text-xs text-ink-3">
-                {t("settings.version", { version: snapshot.desktop_version })}
-              </p>
-            )}
-          </div>
-        </div>
-
-        {keyboardAvailable() && (
-          <button
-            type="button"
-            onClick={onKeyboardSetup}
-            className="mt-3 flex w-full items-center gap-3 rounded-2xl border border-line px-4 py-3 text-start active:bg-wash"
-          >
-            <Keyboard className="h-6 w-6 shrink-0 text-ink-2" />
-            <div className="min-w-0 flex-1">
-              <p className="text-base font-medium">
-                {t("keyboard.settingsRow")}
-              </p>
-              <p className="text-xs text-ink-3">
-                {t(
-                  setupStatus()?.bubbleEnabled
-                    ? "keyboard.settingsBubbleOn"
-                    : "keyboard.settingsBubbleOff",
-                )}
-                {" · "}
-                {t(
-                  setupStatus()?.keyboardEnabled
-                    ? "keyboard.settingsKeyboardOn"
-                    : "keyboard.settingsKeyboardOff",
-                )}
-              </p>
-            </div>
-            <ChevronRight className="h-5 w-5 shrink-0 text-ink-3" />
-          </button>
-        )}
-
-        <div className="py-5">
-          {confirming ? (
-            <div className="space-y-3">
-              <p className="text-sm text-ink-2">
-                {t("settings.unpairConfirm", { name })}
-              </p>
-              <p className="text-xs text-ink-3">
-                {t("settings.unpairNote", { name })}
-              </p>
-              <div className="flex gap-3">
-                <button
-                  type="button"
-                  onClick={() => setConfirming(false)}
-                  className="flex-1 rounded-2xl border border-line-strong px-4 py-3 text-base font-medium active:bg-wash"
-                >
-                  {t("settings.cancel")}
-                </button>
-                <button
-                  type="button"
-                  onClick={() => void unpair()}
-                  className="flex-1 rounded-2xl bg-error px-4 py-3 text-base font-semibold text-background active:opacity-80"
-                >
-                  {t("settings.confirm")}
-                </button>
-              </div>
-            </div>
-          ) : (
-            <button
-              type="button"
-              onClick={() => setConfirming(true)}
-              className="w-full rounded-2xl border border-line-strong px-4 py-3 text-base font-medium text-error active:bg-error-wash"
-            >
-              {t("settings.unpair")}
-            </button>
-          )}
-        </div>
-      </div>
+const SettingsRow: React.FC<{
+  icon: LucideIcon;
+  title: string;
+  detail: string;
+  disabled?: boolean;
+  onClick: () => void;
+}> = ({ icon: Icon, title, detail, disabled, onClick }) => (
+  <button
+    type="button"
+    onClick={onClick}
+    disabled={disabled}
+    className="flex w-full items-center gap-3 rounded-2xl border border-line px-4 py-3 text-start active:bg-wash disabled:opacity-50"
+  >
+    <Icon className="h-6 w-6 shrink-0 text-ink-2" />
+    <div className="min-w-0 flex-1">
+      <p className="text-base font-medium">{title}</p>
+      <p className="truncate text-xs text-ink-3">{detail}</p>
     </div>
+    <ChevronRight className="h-5 w-5 shrink-0 text-ink-3 rtl:rotate-180" />
+  </button>
+);
+
+const SettingsSheet: React.FC<{
+  computer: string;
+  /** Leaving for the computers would end the dictation under way. */
+  dictating: boolean;
+  onClose: () => void;
+  onComputers: () => void;
+  onKeyboardSetup: () => void;
+}> = ({ computer, dictating, onClose, onComputers, onKeyboardSetup }) => {
+  const { t } = useTranslation();
+  return (
+    <Sheet title={t("settings.title")} onClose={onClose}>
+      <div className="space-y-3">
+        <SettingsRow
+          icon={Laptop}
+          title={t("computers.title")}
+          detail={computer}
+          disabled={dictating}
+          onClick={onComputers}
+        />
+        {keyboardAvailable() && (
+          <SettingsRow
+            icon={Keyboard}
+            title={t("keyboard.settingsRow")}
+            detail={[
+              t(
+                setupStatus()?.bubbleEnabled
+                  ? "keyboard.settingsBubbleOn"
+                  : "keyboard.settingsBubbleOff",
+              ),
+              t(
+                setupStatus()?.keyboardEnabled
+                  ? "keyboard.settingsKeyboardOn"
+                  : "keyboard.settingsKeyboardOff",
+              ),
+            ].join(" · ")}
+            onClick={onKeyboardSetup}
+          />
+        )}
+      </div>
+    </Sheet>
   );
 };
 
 interface MainScreenProps {
   snapshot: Snapshot;
-  onPairAgain: () => void;
+  onPair: () => void;
   onKeyboardSetup: () => void;
 }
 
 export const MainScreen: React.FC<MainScreenProps> = ({
   snapshot,
-  onPairAgain,
+  onPair,
   onKeyboardSetup,
 }) => {
   const { t } = useTranslation();
   const [chosenOutput, setChosenOutput] = useState<OutputMode | null>(
     storedOutput,
   );
-  const [settingsOpen, setSettingsOpen] = useState(false);
+  const [sheet, setSheet] = useState<"settings" | "computers" | null>(null);
 
   // The computer decides whether this phone may type on it. While it may
   // not, the text can only stay here, whatever was picked.
@@ -302,6 +254,16 @@ export const MainScreen: React.FC<MainScreenProps> = ({
             ? t("record.finishing")
             : t("record.transcribing");
 
+  const chooseAnother = snapshot.computers.length > 1 && (
+    <button
+      type="button"
+      onClick={() => setSheet("computers")}
+      className="rounded-full border border-line-strong px-4 py-1.5 text-sm font-medium active:bg-wash"
+    >
+      {t("computers.choose")}
+    </button>
+  );
+
   const linkBanner =
     snapshot.link === "offline" ? (
       <div className="mx-4 rounded-2xl bg-error-wash px-4 py-3">
@@ -309,28 +271,34 @@ export const MainScreen: React.FC<MainScreenProps> = ({
         <p className="mt-1 text-sm text-ink-2">
           {t("link.offlineHint", { name })}
         </p>
-        <button
-          type="button"
-          onClick={() => void reconnect()}
-          className="mt-2 rounded-full border border-line-strong px-4 py-1.5 text-sm font-medium active:bg-wash"
-        >
-          {t("link.retry")}
-        </button>
+        <div className="mt-2 flex flex-wrap gap-2">
+          <button
+            type="button"
+            onClick={() => void reconnect()}
+            className="rounded-full border border-line-strong px-4 py-1.5 text-sm font-medium active:bg-wash"
+          >
+            {t("link.retry")}
+          </button>
+          {chooseAnother}
+        </div>
       </div>
     ) : snapshot.link === "rejected" || snapshot.link === "incompatible" ? (
       <div className="mx-4 rounded-2xl bg-error-wash px-4 py-3">
         <p className="text-sm text-ink-2">
           {t(`link.${snapshot.link}`, { name })}
         </p>
-        {snapshot.link === "rejected" && (
-          <button
-            type="button"
-            onClick={onPairAgain}
-            className="mt-2 rounded-full border border-line-strong px-4 py-1.5 text-sm font-medium active:bg-wash"
-          >
-            {t("link.pairAgain")}
-          </button>
-        )}
+        <div className="mt-2 flex flex-wrap gap-2">
+          {snapshot.link === "rejected" && (
+            <button
+              type="button"
+              onClick={onPair}
+              className="rounded-full border border-line-strong px-4 py-1.5 text-sm font-medium active:bg-wash"
+            >
+              {t("link.pairAgain")}
+            </button>
+          )}
+          {chooseAnother}
+        </div>
       </div>
     ) : null;
 
@@ -341,7 +309,15 @@ export const MainScreen: React.FC<MainScreenProps> = ({
   return (
     <div className="safe-top safe-bottom flex h-full flex-col">
       <header className="flex h-14 shrink-0 items-center justify-between px-4">
-        <div className="flex min-w-0 items-center gap-2">
+        {/* Which computer to dictate to. Not during a dictation: the link it
+            runs over would go with the old one. */}
+        <button
+          type="button"
+          onClick={() => setSheet("computers")}
+          disabled={phase !== "idle"}
+          aria-haspopup="dialog"
+          className="-ms-2 flex min-w-0 items-center gap-2 rounded-2xl px-2 py-1 text-start active:bg-wash"
+        >
           <span
             className={`h-2.5 w-2.5 shrink-0 rounded-full ${
               connected
@@ -351,9 +327,11 @@ export const MainScreen: React.FC<MainScreenProps> = ({
                   : "bg-error"
             }`}
           />
-          <div className="min-w-0">
-            <p className="truncate text-base font-semibold">{name}</p>
-            <p className="text-xs text-ink-3">
+          <span className="min-w-0">
+            <span className="block truncate text-base font-semibold">
+              {name}
+            </span>
+            <span className="block text-xs text-ink-3">
               {connected
                 ? t("link.connected")
                 : snapshot.link === "connecting"
@@ -363,12 +341,17 @@ export const MainScreen: React.FC<MainScreenProps> = ({
                     : snapshot.link === "incompatible"
                       ? t("link.updateNeeded")
                       : t("link.offline")}
-            </p>
-          </div>
-        </div>
+            </span>
+          </span>
+          <ChevronDown
+            className={`h-5 w-5 shrink-0 text-ink-3 ${
+              phase !== "idle" ? "invisible" : ""
+            }`}
+          />
+        </button>
         <button
           type="button"
-          onClick={() => setSettingsOpen(true)}
+          onClick={() => setSheet("settings")}
           aria-label={t("settings.title")}
           className="-me-2 rounded-full p-2 text-ink-2 active:bg-wash"
         >
@@ -507,14 +490,23 @@ export const MainScreen: React.FC<MainScreenProps> = ({
         </div>
       </footer>
 
-      {settingsOpen && (
+      {sheet === "settings" && (
         <SettingsSheet
-          snapshot={snapshot}
-          onClose={() => setSettingsOpen(false)}
+          computer={name}
+          dictating={phase !== "idle"}
+          onClose={() => setSheet(null)}
+          onComputers={() => setSheet("computers")}
           onKeyboardSetup={() => {
-            setSettingsOpen(false);
+            setSheet(null);
             onKeyboardSetup();
           }}
+        />
+      )}
+      {sheet === "computers" && (
+        <ComputersSheet
+          snapshot={snapshot}
+          onClose={() => setSheet(null)}
+          onAdd={onPair}
         />
       )}
     </div>

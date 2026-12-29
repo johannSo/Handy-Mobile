@@ -7,19 +7,30 @@
 //! so none replaces another), up only while it is on screen. Kotlin records
 //! the microphone, calls these functions through `PhoneLink.kt`, and waits on
 //! [`next_event`] for what comes back.
+//!
+//! What they hear is typed on the phone, so any paired computer can transcribe
+//! it: the chosen one if it answers, another if it doesn't.
 
-use crate::{read_desktop, write_desktop, RETRY_DELAYS};
+use crate::RETRY_DELAYS;
 use handy_link::client::{self, LinkError, LinkSender};
+use handy_link::desktops;
 use handy_link::protocol::{ClientMessage, ErrorCode, OutputMode, ServerMessage, SessionState};
 use jni::objects::{JByteArray, JClass, JString};
 use jni::sys::{jint, jstring};
 use jni::JNIEnv;
 use serde::Serialize;
+use std::collections::HashMap;
 use std::path::PathBuf;
 use std::sync::mpsc::{channel, Receiver, Sender};
 use std::sync::{Mutex, OnceLock, PoisonError};
+use std::time::Duration;
 use tokio::runtime::Runtime;
 use tokio::sync::{watch, Notify};
+
+/// How long the chosen computer has to answer before the others are tried
+/// too. One that is on answers well within it; one that is off would
+/// otherwise keep the user waiting for several seconds.
+const HEAD_START: Duration = Duration::from_secs(1);
 
 /// What the keyboard is told, as JSON. Kotlin reads `type` first.
 #[derive(Clone, Debug, Serialize)]
@@ -111,8 +122,18 @@ fn send(id: jint, message: ClientMessage) {
     }
 }
 
-/// Connects to the desktop paired in `path` and stays connected, through
-/// drops, until [`close`] or the next `open`.
+/// A refusal that trying again won't change.
+fn refusal(error: &LinkError) -> Option<LinkState> {
+    match error {
+        LinkError::Refused(ErrorCode::Unauthorized) => Some(LinkState::Rejected),
+        LinkError::Refused(ErrorCode::UnsupportedProtocol) => Some(LinkState::Incompatible),
+        _ => None,
+    }
+}
+
+/// Connects to one of the desktops paired in `path`, the chosen one if it
+/// answers, and stays connected, through drops, until [`close`] or the next
+/// `open`.
 fn open(id: jint, path: PathBuf) {
     let Some(keyboard) = keyboard(id) else { return };
     set_sender(keyboard, None);
@@ -127,35 +148,41 @@ fn open(id: jint, path: PathBuf) {
             state,
             name: name.clone(),
         };
+        // Who refused, by pairing. They aren't asked again: a desktop stops
+        // listening to a phone that keeps trying.
+        let mut refused: HashMap<String, LinkState> = HashMap::new();
         let mut attempt = 0usize;
         loop {
             // Read every time: the app may have paired again since.
-            let Some(mut desktop) = read_desktop(&path) else {
+            let paired = desktops::read(&path).chosen_first();
+            let Some(chosen) = paired.first() else {
                 emit(link(LinkState::Unpaired, &None));
                 return;
             };
-            let name = Some(desktop.desktop_name.clone());
-            let known = desktop.clone();
+            let candidates: Vec<_> = paired
+                .iter()
+                .filter(|d| !refused.contains_key(&d.device_id))
+                .cloned()
+                .collect();
+            let Some(likeliest) = candidates.first() else {
+                let state = refused[&chosen.device_id];
+                emit(link(state, &Some(chosen.desktop_name.clone())));
+                return;
+            };
+            let name = Some(likeliest.desktop_name.clone());
             if attempt == 0 {
                 emit(link(LinkState::Connecting, &name));
             }
 
             let connected = tokio::select! {
-                connected = client::connect(&mut desktop, keyboard.channel) => connected,
+                connected = client::connect_any(&candidates, keyboard.channel, HEAD_START) => connected,
                 _ = moved_on.changed() => return,
             };
             match connected {
-                Ok((info, mut link_up)) => {
+                Ok((desktop, info, mut link_up)) => {
                     attempt = 0;
-                    // Found at a new address: remember it, unless the app
-                    // paired with something else in the meantime.
-                    if desktop != known && read_desktop(&path).as_ref() == Some(&known) {
-                        let _ = write_desktop(
-                            &path,
-                            &desktop,
-                            &format!("json.{}.tmp", keyboard.channel),
-                        );
-                    }
+                    // It may have been found at a new address.
+                    let _ = desktops::update(&path, |d| d.refresh(&desktop));
                     set_sender(keyboard, Some(link_up.sender()));
                     let name = Some(info.name);
                     emit(link(LinkState::Connected, &name));
@@ -182,15 +209,22 @@ fn open(id: jint, path: PathBuf) {
                     set_sender(keyboard, None);
                     emit(link(LinkState::Offline, &name));
                 }
-                Err(LinkError::Refused(ErrorCode::Unauthorized)) => {
-                    emit(link(LinkState::Rejected, &name));
-                    return;
+                Err(errors) => {
+                    for (desktop, error) in candidates.iter().zip(&errors) {
+                        if let Some(state) = refusal(error) {
+                            refused.insert(desktop.device_id.clone(), state);
+                        }
+                    }
+                    let Some(waiting_for) = candidates
+                        .iter()
+                        .find(|d| !refused.contains_key(&d.device_id))
+                    else {
+                        // Nobody left to try; the next round says so.
+                        continue;
+                    };
+                    let name = Some(waiting_for.desktop_name.clone());
+                    emit(link(LinkState::Offline, &name));
                 }
-                Err(LinkError::Refused(ErrorCode::UnsupportedProtocol)) => {
-                    emit(link(LinkState::Incompatible, &name));
-                    return;
-                }
-                Err(_) => emit(link(LinkState::Offline, &name)),
             }
 
             let delay = RETRY_DELAYS[attempt.min(RETRY_DELAYS.len() - 1)];

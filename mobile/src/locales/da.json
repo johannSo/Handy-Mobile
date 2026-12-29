@@ -41,6 +41,14 @@
     "pairAgain": "Par igen",
     "yourComputer": "din computer"
   },
+  "computers": {
+    "title": "Dine computere",
+    "hint": "Mikrofonen i denne app skriver på den computer, du vælger her. Boblen og tastaturet bruger den også, eller en anden på listen, når den ikke kan nås.",
+    "reachable": "Tilgængelig",
+    "unreachable": "Kan ikke nås",
+    "choose": "Vælg en anden computer",
+    "add": "Par en computer mere"
+  },
   "record": {
     "tapToStart": "Tryk for at diktere",
     "starting": "Starter…",
@@ -82,10 +90,9 @@
   },
   "settings": {
     "title": "Indstillinger",
-    "computer": "Parret computer",
     "version": "Handy {{version}}",
     "unpair": "Fjern parring",
-    "unpairConfirm": "Fjern parringen med {{name}}? Du skal scanne en ny kode for at diktere igen.",
+    "unpairConfirm": "Fjern parringen med {{name}}? Du skal scanne en ny kode for at bruge den igen.",
     "unpairNote": "Hvis {{name}} kan nås nu, bliver denne telefon fjernet fra listen der. Ellers skal du fjerne parringen der, under Handy Remote.",
     "confirm": "Fjern parring",
     "cancel": "Annuller",

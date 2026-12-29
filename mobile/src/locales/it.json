@@ -41,6 +41,14 @@
     "pairAgain": "Associa di nuovo",
     "yourComputer": "il tuo computer"
   },
+  "computers": {
+    "title": "I tuoi computer",
+    "hint": "Il microfono di questa app scrive sul computer che scegli qui. Lo usano anche la bolla e la tastiera, oppure ne usano un altro di questo elenco quando non è raggiungibile.",
+    "reachable": "Disponibile",
+    "unreachable": "Non raggiungibile",
+    "choose": "Scegli un altro computer",
+    "add": "Associa un altro computer"
+  },
   "record": {
     "tapToStart": "Tocca per dettare",
     "starting": "Avvio in corso…",
@@ -82,10 +90,9 @@
   },
   "settings": {
     "title": "Impostazioni",
-    "computer": "Computer associato",
     "version": "Handy {{version}}",
     "unpair": "Dissocia",
-    "unpairConfirm": "Annullare l'associazione con {{name}}? Dovrai scansionare un nuovo codice per dettare di nuovo.",
+    "unpairConfirm": "Annullare l'associazione con {{name}}? Dovrai scansionare un nuovo codice per usarlo di nuovo.",
     "unpairNote": "{{name}} toglie questo telefono dal proprio elenco se è raggiungibile ora. Altrimenti dissocialo lì, in Handy Remote.",
     "confirm": "Dissocia",
     "cancel": "Annulla",

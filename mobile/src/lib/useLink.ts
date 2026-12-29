@@ -2,6 +2,8 @@ import { useEffect, useState } from "react";
 import { getSnapshot, onSnapshot, reconnect, type Snapshot } from "./link";
 
 const INITIAL: Snapshot = {
+  computers: [],
+  selected: null,
   link: "connecting",
   desktop_name: null,
   desktop_version: null,

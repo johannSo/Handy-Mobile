@@ -663,3 +663,88 @@ fn old_and_new_peers_read_each_other() {
         }
     ));
 }
+
+/// Longer than any test takes: only a failure ends this head start.
+const NEVER: Duration = Duration::from_secs(60);
+
+#[tokio::test(flavor = "multi_thread")]
+async fn the_preferred_desktop_is_used_while_it_answers() {
+    let first = Fixture::start(ServerOptions::default()).await;
+    let second = Fixture::start(ServerOptions::default()).await;
+    let desktops = [first.paired().await.0, second.paired().await.0];
+
+    let (used, _, _link) = client::connect_any(&desktops, "bubble", NEVER)
+        .await
+        .unwrap_or_else(|e| panic!("{e:?}"));
+    assert_eq!(used.device_id, desktops[0].device_id);
+    // The other one wasn't bothered.
+    assert!(second.server.connected_devices().is_empty());
+}
+
+#[tokio::test(flavor = "multi_thread")]
+async fn another_desktop_steps_in_for_one_that_is_off_or_refuses() {
+    let off = Fixture::start(ServerOptions::default()).await;
+    let on = Fixture::start(ServerOptions::default()).await;
+    let desktops = [off.paired().await.0, on.paired().await.0];
+
+    // Unpaired there: refused at once, so the head start isn't waited out.
+    off.host.devices.lock().unwrap().clear();
+    let (used, _, link) = client::connect_any(&desktops, "bubble", NEVER)
+        .await
+        .unwrap_or_else(|e| panic!("{e:?}"));
+    assert_eq!(used.device_id, desktops[1].device_id);
+    drop(link);
+
+    // Switched off.
+    drop(off);
+    let (used, _, _link) = client::connect_any(&desktops, "bubble", NEVER)
+        .await
+        .unwrap_or_else(|e| panic!("{e:?}"));
+    assert_eq!(used.device_id, desktops[1].device_id);
+}
+
+#[tokio::test(flavor = "multi_thread")]
+async fn a_desktop_that_never_answers_only_costs_its_head_start() {
+    // Takes connections and says nothing, as a computer falling asleep does.
+    let silent = tokio::net::TcpListener::bind((Ipv4Addr::LOCALHOST, 0))
+        .await
+        .unwrap();
+    let on = Fixture::start(ServerOptions::default()).await;
+    let reachable = on.paired().await.0;
+    let stuck = Desktop {
+        desktop_id: "stuck".into(),
+        port: silent.local_addr().unwrap().port(),
+        ..reachable.clone()
+    };
+
+    let head_start = Duration::from_millis(200);
+    let connected = tokio::time::timeout(
+        Duration::from_secs(5),
+        client::connect_any(&[stuck, reachable.clone()], "bubble", head_start),
+    )
+    .await
+    .expect("doesn't wait for the silent one");
+    assert_eq!(connected.unwrap().0.device_id, reachable.device_id);
+}
+
+#[tokio::test(flavor = "multi_thread")]
+async fn when_no_desktop_answers_each_says_why() {
+    let refusing = Fixture::start(ServerOptions::default()).await;
+    let off = Fixture::start(ServerOptions::default()).await;
+    let desktops = [refusing.paired().await.0, off.paired().await.0];
+    refusing.host.devices.lock().unwrap().clear();
+    drop(off);
+
+    let errors = match client::connect_any(&desktops, "bubble", NEVER).await {
+        Ok(_) => panic!("nothing was there to answer"),
+        Err(errors) => errors,
+    };
+    assert!(matches!(
+        errors[0],
+        LinkError::Refused(ErrorCode::Unauthorized)
+    ));
+    assert!(matches!(errors[1], LinkError::Unreachable(_)), "{errors:?}");
+
+    let none = client::connect_any(&[], "bubble", NEVER).await;
+    assert!(none.is_err_and(|errors| errors.is_empty()));
+}
